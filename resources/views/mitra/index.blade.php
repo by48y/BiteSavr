@@ -43,8 +43,7 @@
                             <td>{{ $mitra->koordinat ?: '-' }}</td>
                             <td>
                                 <span
-                                    class="pill {{ $mitra->status_verifikasi === 'verified' ? 'p-good' : ($mitra->status_verifikasi === 'rejected' ? 'p-bad' : 'p-warn') }}"
-                                >
+                                    class="pill {{ $mitra->status_verifikasi === 'verified' ? 'p-good' : ($mitra->status_verifikasi === 'rejected' ? 'p-bad' : 'p-warn') }}">
                                     {{ ucfirst($mitra->status_verifikasi) }}
                                 </span>
                             </td>
@@ -53,11 +52,8 @@
                                     <a class="btn ghost" href="{{ route('mitra.edit', $mitra) }}">
                                         Edit
                                     </a>
-                                    <form
-                                        method="POST"
-                                        action="{{ route('mitra.destroy', $mitra) }}"
-                                        onsubmit="return confirm('Hapus mitra ini?')"
-                                    >
+                                    <form method="POST" action="{{ route('mitra.destroy', $mitra) }}"
+                                        onsubmit="return confirm('Hapus mitra ini?')">
                                         @csrf
                                         @method('DELETE')
                                         <button class="btn ghost" type="submit">

@@ -34,17 +34,12 @@
             <a href="{{ route('mitra.reports.index') }}" @if(request()->routeIs('mitra.reports.*')) aria-current="page" @endif>
                 <span class="i">📊</span><span>Laporan Penjualan</span>
             </a>
-            <div class="lbl">Pengaturan</div>
-            <a href="{{ route('mitra.profile.edit') }}" @if(request()->routeIs('mitra.profile.*')) aria-current="page" @endif>
-                <span class="i">◦</span><span>Profil Usaha</span>
-            </a>
         </nav>
         <div class="foot">
             <strong>{{ auth()->user()->display_name }}</strong><br>
             <span style="font-size:12px;opacity:.7">{{ auth()->user()->role === 'mitra_manager' ? 'Manager' : 'Staff' }}</span><br>
             <form method="POST" action="{{ route('logout') }}" style="margin-top:8px">
                 @csrf
-                <button type="submit" style="background:none;border:none;color:inherit;cursor:pointer;font-size:13px;opacity:.7;padding:0">↩ Keluar</button>
             </form>
         </div>
     </aside>
@@ -61,7 +56,19 @@
             @endif
             <span class="sp"></span>
             <button class="ib" data-theme-toggle aria-label="Ubah tema"><span class="i">◐</span></button>
-            <span class="av" style="background:#2E9E5B">{{ auth()->user()->initials }}</span>
+            <div class="pd" data-pd>
+                    <button type="button" class="av" data-pd-btn style="background:#2E9E5B" aria-haspopup="true"
+                        aria-expanded="false" aria-label="Menu profil">{{ auth()->user()->initials }}</button>
+                    <div class="pd-menu" role="menu">
+                        <a href="{{ route('mitra.profile.edit') }}" role="menuitem"><span class="pd-i">◦</span>Profil
+                            Usaha</a>
+                        <div class="pd-sep"></div>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="pd-out" role="menuitem"><span
+                                    class="pd-i">↩</span>Keluar</button>
+                        </form>
+                    </div>
         </header>
 
         <main class="ct" id="main">
