@@ -1,50 +1,54 @@
 :root {
-    --accent: #dc2626;
-    --on-accent: #fff;
-    --bg: #f6f7f9;
-    --surface: #fff;
-    --surface-2: #f3f4f6;
-    --ink: #111827;
-    --text: #374151;
-    --muted: #6b7280;
-    --line: #e5e7eb;
-    --d-bg: #0f1115;
-    --d-surface: #171a21;
-    --d-surface-2: #1e222b;
-    --d-ink: #f3f4f6;
-    --d-text: #d1d5db;
-    --d-muted: #9ca3af;
-    --d-line: #2a2f3a;
-    --c1: #dc2626;
-    --c2: #fca5a5;
+    --accent: #2e9e5b;
+    --on-accent: #ffffff;
+    --acc: var(--accent);
+    --cta: #ff8a1f;
+    --on-cta: #1c1608;
+    --bg: #f4faf5;
+    --surface: #ffffff;
+    --surface-2: #eaf4ec;
+    --ink: #112218;
+    --text: #2f4a3a;
+    --tx: var(--text);
+    --muted: #5c7a67;
+    --line: #d5e6da;
+    --d-bg: #0f1a14;
+    --d-surface: #17271e;
+    --d-surface-2: #1d3226;
+    --d-ink: #f0f7f2;
+    --d-text: #cfe3d6;
+    --d-muted: #9bb8a6;
+    --d-line: #27402f;
+    --c1: #2e9e5b;
+    --c2: #ff8a1f;
     --c3: #f59e0b;
-    --c4: #16a34a;
-    --radius: 10px;
+    --c4: #3b82f6;
+    --radius: 14px;
     --f-head: 'Archivo Black', system-ui, sans-serif;
     --f-body: 'Archivo', system-ui, sans-serif;
     --f-mono: 'Space Mono', ui-monospace, monospace;
     --f-num: 'Archivo', system-ui, sans-serif;
-    --accent-soft: color-mix(in srgb, var(--accent) 13%, var(--surface));
+    --accent-soft: color-mix(in srgb, var(--accent) 14%, var(--surface));
     --accent-ink: color-mix(in srgb, var(--accent) 78%, #000);
-    --sb-bg: var(--surface);
+    --sb-bg: #ffffff;
     --sb-text: var(--text);
     --sb-ink: var(--ink);
     --sb-line: var(--line);
     --sb-hover: var(--surface-2);
-    --sb-active: var(--accent-soft);
-    --sb-active-text: var(--accent-ink);
+    --sb-active: #2e9e5b;
+    --sb-active-text: #ffffff;
     --card-line: var(--line);
     --card-shadow: none
 }
 
 :root {
-    --r: var(--radius, 10px);
+    --r: var(--radius, 14px);
     --sbw: 256px;
     --good: #15803d;
     --good-bg: #dcfce7;
     --warn: #a16207;
     --warn-bg: #fef3c7;
-    --bad: #b91c1c;
+    --bad: #dc2626;
     --bad-bg: #fee2e2;
     --info: #1d4ed8;
     --info-bg: #dbeafe;
@@ -58,16 +62,24 @@
     --surface-2: var(--d-surface-2);
     --ink: var(--d-ink);
     --text: var(--d-text);
+    --tx: var(--d-text);
     --muted: var(--d-muted);
     --line: var(--d-line);
+    --sb-bg: #0b130e;
+    --sb-text: var(--d-text);
+    --sb-ink: var(--d-ink);
+    --sb-line: #1b2d22;
+    --sb-hover: var(--d-surface);
+    --sb-active: #2e9e5b;
+    --sb-active-text: #ffffff;
     --good: #4ade80;
-    --good-bg: rgba(74, 222, 128, .14);
-    --warn: #facc15;
-    --warn-bg: rgba(250, 204, 21, .14);
+    --good-bg: rgba(46, 158, 91, .22);
+    --warn: #fbbf24;
+    --warn-bg: rgba(251, 191, 36, .16);
     --bad: #f87171;
-    --bad-bg: rgba(248, 113, 113, .14);
+    --bad-bg: rgba(248, 113, 113, .18);
     --info: #60a5fa;
-    --info-bg: rgba(96, 165, 250, .14);
+    --info-bg: rgba(59, 130, 246, .20);
     --mute: #cbd5e1;
     --mute-bg: rgba(203, 213, 225, .12)
 }
@@ -167,14 +179,15 @@ h3 {
 }
 
 .brand .mk {
-    width: 32px;
-    height: 32px;
-    border-radius: calc(var(--r) - 2px);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
     background: var(--accent);
     color: var(--on-accent);
     display: grid;
     place-items: center;
-    font-size: 15px
+    font-size: 15px;
+    flex: none
 }
 
 .brand small {
@@ -218,6 +231,8 @@ h3 {
 .nav a[aria-current=page] {
     background: var(--sb-active);
     color: var(--sb-active-text);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(46, 158, 91, .25);
     opacity: 1;
     font-weight: 600
 }
@@ -300,8 +315,8 @@ h3 {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: var(--accent-soft);
-    color: var(--accent-ink);
+    background: var(--accent);
+    color: var(--on-accent);
     display: grid;
     place-items: center;
     font-weight: 700;
@@ -361,8 +376,8 @@ h3 {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    padding: 8px 14px;
-    border-radius: calc(var(--r) - 2px);
+    padding: 8px 16px;
+    border-radius: 999px;
     border: 1px solid var(--line);
     background: var(--surface);
     font-weight: 600;
@@ -373,9 +388,10 @@ h3 {
 }
 
 .btn.pri {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--on-accent)
+    background: var(--cta);
+    border-color: var(--cta);
+    color: var(--on-cta);
+    font-weight: 700
 }
 
 .btn.pri:hover {
