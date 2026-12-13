@@ -4,14 +4,22 @@ namespace App\Http\Controllers\Mitra;
 
 use App\Http\Controllers\Controller;
 use App\Models\Product;
+use App\Services\OptimizedImageStorage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
+    public function __construct()
+    {
+        $this->authorizeResource(Product::class, 'product');
+    }
+
     private function getMitra()
     {
-        return Auth::user()->mitraProfile ?? abort(403);
+        return Auth::user()->mitraProfile()->first() ?? abort(403);
     }
 
     public function index(Request $request)
@@ -20,7 +28,7 @@ class ProductController extends Controller
         $query = $mitra->products();
 
         if ($request->filled('search')) {
-            $query->where('nama_produk', 'like', '%' . $request->search . '%');
+            $query->where('nama_produk', 'like', '%'.$request->search.'%');
         }
 
         if ($request->filled('status')) {
@@ -42,20 +50,20 @@ class ProductController extends Controller
         $mitra = $this->getMitra();
 
         $data = $request->validate([
-            'nama_produk'          => ['required', 'string', 'max:150'],
-            'kategori'             => ['required', 'in:nasi,roti_kue,seafood,minuman,mie,lainnya'],
-            'stok'                 => ['required', 'integer', 'min:1'],
-            'harga_asli'           => ['required', 'numeric', 'min:0'],
-            'harga_diskon'         => ['required', 'numeric', 'min:0', 'lt:harga_asli'],
-            'titik_penjemputan'    => ['required', 'string', 'max:255'],
-            'deskripsi'            => ['nullable', 'string'],
+            'nama_produk' => ['required', 'string', 'max:150'],
+            'kategori' => ['required', 'in:nasi,roti_kue,seafood,minuman,mie,lainnya'],
+            'stok' => ['required', 'integer', 'min:1'],
+            'harga_asli' => ['required', 'numeric', 'min:0'],
+            'harga_diskon' => ['required', 'numeric', 'min:0', 'lt:harga_asli'],
+            'titik_penjemputan' => ['required', 'string', 'max:255'],
+            'deskripsi' => ['nullable', 'string'],
             'batas_waktu_konsumsi' => ['required', 'date', 'after:now'],
-            'status'               => ['required', 'in:tersedia,habis,kadaluarsa,nonaktif'],
+            'status' => ['required', 'in:tersedia,habis,kadaluarsa,nonaktif'],
+            'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048', 'dimensions:max_width=2048,max_height=2048'],
         ]);
 
-        // Handle upload foto
         if ($request->hasFile('foto')) {
-            $data['foto'] = $request->file('foto')->store('products', 'public');
+            $data['foto'] = app(OptimizedImageStorage::class)->storeWebp($request->file('foto'), 'products');
         }
 
         $mitra->products()->create($data);
@@ -66,31 +74,33 @@ class ProductController extends Controller
 
     public function edit(Product $product)
     {
-        $this->authorizeProduct($product);
         return view('mitra.products.edit', compact('product'));
     }
 
     public function update(Request $request, Product $product)
     {
-        $this->authorizeProduct($product);
-
         $data = $request->validate([
-            'nama_produk'          => ['required', 'string', 'max:150'],
-            'kategori'             => ['required', 'in:nasi,roti_kue,seafood,minuman,mie,lainnya'],
-            'stok'                 => ['required', 'integer', 'min:0'],
-            'harga_asli'           => ['required', 'numeric', 'min:0'],
-            'harga_diskon'         => ['required', 'numeric', 'min:0', 'lt:harga_asli'],
-            'titik_penjemputan'    => ['required', 'string', 'max:255'],
-            'deskripsi'            => ['nullable', 'string'],
+            'nama_produk' => ['required', 'string', 'max:150'],
+            'kategori' => ['required', 'in:nasi,roti_kue,seafood,minuman,mie,lainnya'],
+            'stok' => ['required', 'integer', 'min:0'],
+            'harga_asli' => ['required', 'numeric', 'min:0'],
+            'harga_diskon' => ['required', 'numeric', 'min:0', 'lt:harga_asli'],
+            'titik_penjemputan' => ['required', 'string', 'max:255'],
+            'deskripsi' => ['nullable', 'string'],
             'batas_waktu_konsumsi' => ['required', 'date'],
-            'status'               => ['required', 'in:tersedia,habis,kadaluarsa,nonaktif'],
+            'status' => ['required', 'in:tersedia,habis,kadaluarsa,nonaktif'],
+            'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048', 'dimensions:max_width=2048,max_height=2048'],
         ]);
 
+        $fotoLama = $product->foto;
         if ($request->hasFile('foto')) {
-            $data['foto'] = $request->file('foto')->store('products', 'public');
+            $data['foto'] = app(OptimizedImageStorage::class)->storeWebp($request->file('foto'), 'products');
         }
 
         $product->update($data);
+        if (isset($data['foto'])) {
+            $this->hapusFoto($fotoLama);
+        }
 
         return redirect()->route('mitra.products.index')
             ->with('success', 'Produk berhasil diperbarui.');
@@ -98,18 +108,22 @@ class ProductController extends Controller
 
     public function destroy(Product $product)
     {
-        $this->authorizeProduct($product);
+        $foto = $product->foto;
         $product->delete();
+        $this->hapusFoto($foto);
 
         return redirect()->route('mitra.products.index')
             ->with('success', 'Produk berhasil dihapus.');
     }
 
-    private function authorizeProduct(Product $product): void
+    /**
+     * Hapus foto lama setelah perubahan data berhasil dan catat bila disk gagal.
+     */
+    private function hapusFoto(?string $path): void
     {
-        $mitra = $this->getMitra();
-        if ($product->mitra_profile_id !== $mitra->id) {
-            abort(403);
+        $disk = Storage::disk('public');
+        if ($path && $disk->exists($path) && ! $disk->delete($path)) {
+            Log::warning('Foto produk lama tidak dapat dihapus.', ['path' => $path]);
         }
     }
 }

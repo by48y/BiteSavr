@@ -11,17 +11,6 @@
             Kembali</a>
     </div>
 
-    @if ($errors->any())
-        <div
-            style="background:#fef2f2;border:1px solid #fecaca;color:#dc2626;padding:14px 18px;border-radius:12px;margin-bottom:16px;font-size:14px">
-            <ul style="margin:0 0 0 18px">
-                @foreach ($errors->all() as $e)
-                    <li>{{ $e }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-
     <div class="card" style="max-width:600px">
         <form method="POST" action="{{ route('admin.users.update', $user) }}">
             @csrf @method('PUT')
@@ -46,7 +35,7 @@
             </div>
             <div style="margin-bottom:14px">
                 <label class="lbl-f">Role *</label>
-                <select name="role" class="inp-f" id="roleSelect" onchange="toggleMitra()">
+                <select name="role" class="inp-f" id="roleSelect">
                     <option value="konsumen" @selected(old('role', $user->role) == 'konsumen')>Pelanggan</option>
                     <option value="mitra_manager" @selected(old('role', $user->role) == 'mitra_manager')>Mitra Manager</option>
                     <option value="mitra_staff" @selected(old('role', $user->role) == 'mitra_staff')>Mitra Staff</option>
@@ -69,37 +58,11 @@
         </form>
     </div>
 
-    <style>
-        .lbl-f {
-            display: block;
-            font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 5px;
-            color: var(--tx)
-        }
-
-        .inp-f {
-            width: 100%;
-            padding: 10px 14px;
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            background: var(--bg);
-            color: var(--tx);
-            font-size: 14px;
-            font-family: inherit
-        }
-
-        .inp-f:focus {
-            outline: none;
-            border-color: var(--acc)
-        }
-    </style>
-    <script>
-        function toggleMitra() {
-            const r = document.getElementById('roleSelect').value;
-            document.getElementById('mitraField').style.display = r.startsWith('mitra') ? 'block' : 'none';
-        }
-        toggleMitra();
-    </script>
+    @push('styles')
+    @vite('resources/css/pages/admin-users.css')
+@endpush
+    @push('scripts')
+    @vite('resources/js/pages/admin-users.js')
+@endpush
 
 @endsection

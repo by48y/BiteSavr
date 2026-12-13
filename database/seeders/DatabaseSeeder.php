@@ -10,29 +10,41 @@ use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
+use RuntimeException;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        if (app()->isProduction()) {
+            throw new RuntimeException('Seeder demo tidak boleh dijalankan di production.');
+        }
+
+        $demoPassword = config('app.demo_password');
+        if (! is_string($demoPassword) || strlen($demoPassword) < 16) {
+            throw new RuntimeException('Atur DEMO_PASSWORD minimal 16 karakter di .env lokal sebelum menjalankan seeder.');
+        }
+
+        $passwordHash = Hash::make($demoPassword);
+
         // Akun administrator
-        $admin = User::firstOrCreate(
+        User::updateOrCreate(
             ['email' => 'admin@bitesavr.id'],
             [
                 'nama'     => 'Admin BiteSavr',
                 'email'    => 'admin@bitesavr.id',
-                'password' => Hash::make('password123'),
+                'password' => $passwordHash,
                 'role'     => 'admin',
             ]
         );
 
         // Akun pelanggan
-        $pelanggan1 = User::firstOrCreate(
+        $pelanggan1 = User::updateOrCreate(
             ['email' => 'pelanggan@bitesavr.id'],
             [
                 'nama'     => 'Budi Santoso',
                 'email'    => 'pelanggan@bitesavr.id',
-                'password' => Hash::make('password123'),
+                'password' => $passwordHash,
                 'role'     => 'konsumen',
             ]
         );
@@ -314,7 +326,7 @@ class DatabaseSeeder extends Seeder
                 ['email' => $data['manager']['email']],
                 [
                     'nama'             => $data['manager']['nama'],
-                    'password'         => Hash::make('password123'),
+                    'password'         => $passwordHash,
                     'role'             => 'mitra_manager',
                     'mitra_profile_id' => $mitra->id,
                 ]
@@ -343,32 +355,39 @@ class DatabaseSeeder extends Seeder
         }
 
         // Data transaksi
+        $now = Carbon::now();
         $statuses = [
-            ['paid', 'sudah_diambil', Carbon::now()->subDays(2)],
-            ['paid', 'sudah_diambil', Carbon::now()->subDay()],
-            ['paid', 'belum_diambil', Carbon::now()->subHours(2)],
-            ['paid', 'belum_diambil', Carbon::now()->subMinutes(30)],
-            ['pending', 'belum_diambil', Carbon::now()->subMinutes(10)],
+            ['paid', 'sudah_diambil', $now->copy()->subDays(2)],
+            ['paid', 'sudah_diambil', $now->copy()->subDay()],
+            ['paid', 'belum_diambil', $now->copy()->subHours(2)],
+            ['paid', 'belum_diambil', $now->copy()->subMinutes(30)],
+            ['pending', 'belum_diambil', $now->copy()->subMinute()],
         ];
 
         foreach ($statuses as $idx => [$statusBayar, $statusAmbil, $waktu]) {
             if (isset($createdProducts[$idx])) {
                 $prod = $createdProducts[$idx];
-                $jumlah = rand(1, 2);
-                Transaction::firstOrCreate(
-                    ['kode_transaksi' => 'BS-' . $waktu->format('Ymd') . '-' . sprintf('%04d', $idx + 101)],
+                $jumlah = ($idx % 2) + 1;
+                Transaction::updateOrCreate(
+                    ['kode_transaksi' => 'BS-DEMO-' . sprintf('%04d', $idx + 101)],
                     [
                         'user_id'            => ($idx % 2 === 0) ? $pelanggan1->id : $pelanggan2->id,
                         'product_id'         => $prod->id,
                         'jumlah'             => $jumlah,
                         'total_harga'        => $prod->harga_diskon * $jumlah,
                         'status_bayar'       => $statusBayar,
+                        'batas_bayar'        => $statusBayar === 'pending' ? $waktu->copy()->addMinutes(10) : null,
                         'status_pengambilan' => $statusAmbil,
                         'catatan'            => 'Ambil sebelum jam tutup',
                         'created_at'         => $waktu,
                         'updated_at'         => $waktu,
                     ]
                 );
+
+                // Stok seed selalu kembali ke angka awal sebelum transaksi aktif dicadangkan.
+                if (in_array($statusBayar, ['pending', 'paid'], true) && $statusAmbil === 'belum_diambil') {
+                    $prod->decrement('stok', $jumlah);
+                }
             }
         }
     }

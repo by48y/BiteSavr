@@ -69,7 +69,7 @@
                                 <form method="POST" action="{{ route('admin.mitra.updateStatus', $m) }}"
                                     style="display:inline">
                                     @csrf @method('PATCH')
-                                    <select name="status_verifikasi" onchange="this.form.submit()"
+                                    <select name="status_verifikasi" onchange="this.form.requestSubmit()"
                                         style="padding:4px 8px;border-radius:99px;font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--tx);cursor:pointer">
                                         <option value="pending" @selected($m->status_verifikasi == 'pending')>⏳ Menunggu</option>
                                         <option value="verified" @selected($m->status_verifikasi == 'verified')>✓ Terverifikasi</option>

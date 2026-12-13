@@ -30,7 +30,6 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
     }
@@ -58,7 +57,7 @@ class User extends Authenticatable
 
     public function getDisplayNameAttribute(): string
     {
-        return $this->nama ?? $this->name ?? 'Pengguna';
+        return $this->nama ?? 'Pengguna';
     }
 
     public function getInitialsAttribute(): string

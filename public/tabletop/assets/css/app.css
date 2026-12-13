@@ -1,5 +1,5 @@
 :root {
-    --accent: #2e9e5b;
+    --accent: #247a47;
     --on-accent: #ffffff;
     --acc: var(--accent);
     --cta: #ff8a1f;
@@ -10,7 +10,7 @@
     --ink: #112218;
     --text: #2f4a3a;
     --tx: var(--text);
-    --muted: #5c7a67;
+    --muted: #526e5b;
     --line: #d5e6da;
     --d-bg: #0f1a14;
     --d-surface: #17271e;
@@ -35,7 +35,7 @@
     --sb-ink: var(--ink);
     --sb-line: var(--line);
     --sb-hover: var(--surface-2);
-    --sb-active: #2e9e5b;
+    --sb-active: #1b5e3a;
     --sb-active-text: #ffffff;
     --card-line: var(--line);
     --card-shadow: none
@@ -70,7 +70,7 @@
     --sb-ink: var(--d-ink);
     --sb-line: #1b2d22;
     --sb-hover: var(--d-surface);
-    --sb-active: #2e9e5b;
+    --sb-active: #1b5e3a;
     --sb-active-text: #ffffff;
     --good: #4ade80;
     --good-bg: rgba(46, 158, 91, .22);
@@ -82,6 +82,24 @@
     --info-bg: rgba(59, 130, 246, .20);
     --mute: #cbd5e1;
     --mute-bg: rgba(203, 213, 225, .12)
+}
+
+.app :is(a, button, input, select, textarea):focus-visible {
+    outline: 3px solid var(--focus-ring, #005a31) !important;
+    outline-offset: 3px;
+}
+
+.app .inp-f {
+    min-height: 44px;
+}
+
+.app .ib {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.tw {
+    scrollbar-gutter: stable;
 }
 
 * {
@@ -114,7 +132,7 @@ textarea {
 }
 
 :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 3px solid var(--focus-ring, #005a31);
     outline-offset: 2px
 }
 
@@ -182,7 +200,7 @@ h3 {
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: var(--accent);
+    background: #1b5e3a;
     color: var(--on-accent);
     display: grid;
     place-items: center;
@@ -312,8 +330,8 @@ h3 {
 }
 
 .av {
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     background: var(--accent);
     color: var(--on-accent);
@@ -1491,4 +1509,62 @@ details p {
     width: 18px;
     text-align: center;
     opacity: .8
+}
+
+.admin-trend-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px;
+    margin-bottom: 16px
+}
+
+.admin-trend-filter label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+    font-weight: 600
+}
+
+.admin-trend-filter input {
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--tx)
+}
+
+.admin-trend-chart {
+    display: flex;
+    min-height: 190px;
+    align-items: flex-end;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 10px 4px 0;
+    border-bottom: 1px solid var(--line)
+}
+
+.admin-trend-chart__day {
+    display: flex;
+    min-height: 176px;
+    flex: 1 0 24px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    font-size: 12px
+}
+
+.admin-trend-chart__day i {
+    width: min(100%, 28px);
+    min-height: 2px;
+    border-radius: 5px 5px 0 0;
+    background: var(--accent);
+    font-style: normal
+}
+
+.admin-trend-chart__day small {
+    color: var(--muted);
+    white-space: nowrap
 }

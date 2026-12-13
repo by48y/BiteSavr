@@ -56,7 +56,7 @@
                             <td class="mono">{{ $u->id }}</td>
                             <td>
                                 @if ($u->avatar)
-                                    <img src="{{ $u->avatar }}" width="28" height="28"
+                                    <img src="{{ $u->avatar }}" alt="Foto profil {{ $u->display_name }}" width="28" height="28" loading="lazy" decoding="async"
                                         style="border-radius:50%;vertical-align:middle;margin-right:6px">
                                 @endif
                                 {{ $u->display_name }}

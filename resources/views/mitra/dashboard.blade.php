@@ -5,14 +5,19 @@
     <div class="ph">
         <div>
             <h1>Selamat datang, {{ auth()->user()->display_name }}</h1>
-            <p>{{ $mitra->nama_usaha }} · <span class="pill {{ $mitra->status_class }}"
-                    style="font-size:12px">{{ $mitra->status_label }}</span></p>
+            <p>{{ $mitra->nama_usaha }} ·
+                <x-badge :variant="match ($mitra->status_verifikasi) {
+                    'verified' => 'success',
+                    'rejected' => 'danger',
+                    default => 'warning',
+                }">{{ $mitra->status_label }}</x-badge>
+            </p>
         </div>
-        <a class="btn pri" href="{{ route('mitra.products.create') }}">+ Produk Baru</a>
+        <x-button href="{{ route('mitra.products.create') }}" variant="accent">+ Produk Baru</x-button>
     </div>
 
     {{-- KPI --}}
-    <div class="card">
+    <x-card class="card">
         <div class="g g4" style="gap:0">
             <div class="kpi" style="padding:4px 18px 4px 0">
                 <span class="l">Produk Aktif</span>
@@ -34,12 +39,12 @@
                 <span class="v">Rp{{ number_format($stats['total_pendapatan'], 0, ',', '.') }}</span>
                 <span class="d up">Kumulatif</span>
             </div>
-        </div>
     </div>
+    </x-card>
 
     <div class="g g12">
         {{-- Produk Terbaru --}}
-        <div class="card">
+        <x-card class="card">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
                 <h2>Produk Surplus</h2>
                 <a href="{{ route('mitra.products.index') }}" style="font-size:13px;color:var(--acc)">Kelola semua →</a>
@@ -53,31 +58,39 @@
                             <span>Stok: {{ $p->stok }} · Diskon: -{{ $p->diskon_persen }}% ·
                                 Rp{{ number_format($p->harga_diskon, 0, ',', '.') }}</span>
                         </div>
-                        <span class="pill {{ $p->status_class }}">{{ $p->status_label }}</span>
+                        <x-badge :variant="match ($p->status) {
+                            'tersedia' => 'success',
+                            'habis' => 'warning',
+                            'kadaluarsa', 'nonaktif' => 'neutral',
+                            default => 'info',
+                        }">{{ $p->status_label }}</x-badge>
                     </li>
                 @empty
-                    <li style="color:var(--muted);font-size:14px">Belum ada produk.
-                        <a href="{{ route('mitra.products.create') }}">Tambah produk pertama →</a>
+                    <li>
+                        <x-alert type="info">
+                            Belum ada produk. <a href="{{ route('mitra.products.create') }}">Tambah produk pertama →</a>
+                        </x-alert>
                     </li>
                 @endforelse
             </ul>
-        </div>
+        </x-card>
 
         {{-- Transaksi Terbaru --}}
-        <div class="card">
+        <x-card class="card">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
                 <h2>Transaksi Terbaru</h2>
                 <a href="{{ route('mitra.transactions.index') }}" style="font-size:13px;color:var(--acc)">Lihat semua →</a>
             </div>
-            <div class="tw">
+            <div class="tw" role="region" aria-label="Transaksi terbaru" tabindex="0">
                 <table>
+                    <caption class="bs-sr-only">Transaksi terbaru</caption>
                     <thead>
                         <tr>
-                            <th>Kode</th>
-                            <th>Pelanggan</th>
-                            <th>Produk</th>
-                            <th>Total</th>
-                            <th>Status</th>
+                            <th scope="col">Kode</th>
+                            <th scope="col">Pelanggan</th>
+                            <th scope="col">Produk</th>
+                            <th scope="col">Total</th>
+                            <th scope="col">Status</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -87,19 +100,24 @@
                                 <td>{{ $t->user?->display_name ?? '-' }}</td>
                                 <td>{{ $t->product?->nama_produk ?? '-' }}</td>
                                 <td class="num">Rp{{ number_format($t->total_harga, 0, ',', '.') }}</td>
-                                <td><span class="pill {{ $t->status_bayar_class }}">{{ $t->status_bayar_label }}</span>
+                                <td>
+                                    <x-badge :variant="match ($t->status_bayar) {
+                                        'paid' => 'success',
+                                        'failed' => 'danger',
+                                        'expired' => 'neutral',
+                                        default => 'warning',
+                                    }">{{ $t->status_bayar_label }}</x-badge>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" style="text-align:center;color:var(--muted);padding:20px">Belum ada
-                                    transaksi.</td>
+                                <td colspan="5"><x-alert type="info">Belum ada transaksi terbaru.</x-alert></td>
                             </tr>
                         @endforelse
                     </tbody>
                 </table>
             </div>
-        </div>
+        </x-card>
     </div>
 
 @endsection
