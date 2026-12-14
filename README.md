@@ -4,6 +4,19 @@
 
 BiteSavr adalah marketplace komersial makanan surplus berdiskon untuk Pekanbaru. Konsumen memesan dan membayar secara online, lalu mengambil pesanan sendiri di kasir mitra. **BiteSavr tidak menyediakan donasi maupun kurir.**
 
+## Daftar isi
+
+- [Tangkapan layar](#tangkapan-layar)
+- [Fitur menurut aktor](#fitur-menurut-aktor)
+- [Arsitektur singkat](#arsitektur-singkat)
+- [Teknologi](#teknologi)
+- [Instalasi lokal](#instalasi-lokal)
+- [Google OAuth](#google-oauth-opsional)
+- [Tes otomatis](#tes-otomatis)
+- [Deploy](#deploy-shared-hosting-atau-vps)
+- [Struktur repository](#struktur-repository)
+- [Keterbatasan](#keterbatasan)
+
 ## Tangkapan layar
 
 | Beranda | Katalog |
@@ -51,7 +64,7 @@ Produk kedaluwarsa dan pembayaran tertunda diproses oleh command `bitesavr:expir
 ## Teknologi
 
 - Laravel 13, PHP 8.3, Blade, Eloquent.
-- MySQL/MariaDB untuk aplikasi; SQLite dan MySQL 8.0 untuk tes otomatis.
+- MySQL/MariaDB untuk aplikasi; SQLite untuk tes otomatis.
 - JavaScript native, CSS, dan Vite.
 - Laravel Socialite untuk Google OAuth opsional.
 - Leaflet/OpenStreetMap untuk peta mitra.
@@ -104,7 +117,7 @@ php artisan test
 npm test
 ```
 
-Feature test mencakup login/throttle, akses role, checkout dan perebutan stok terakhir, produk kedaluwarsa, kasir/QR, serta command expiry. Unit test mencakup persentase diskon dan jarak Haversine. GitHub Actions menjalankan tes pada setiap push dan pull request menggunakan PHP 8.3, SQLite, dan MySQL 8.0.
+Feature test mencakup login/throttle, akses role, checkout dan perebutan stok terakhir, produk kedaluwarsa, kasir/QR, serta command expiry. Unit test mencakup persentase diskon dan jarak Haversine. GitHub Actions menjalankan tes pada setiap push dan pull request menggunakan PHP 8.3 dan SQLite. MySQL belum diuji di CI.
 
 ## Deploy shared hosting atau VPS
 
@@ -165,3 +178,9 @@ routes/                                  Rute web dan scheduler
 tests/                                   Feature dan unit test PHP/JavaScript
 docs/screenshots/                        Tangkapan layar README
 ```
+
+## Keterbatasan
+
+- Pembayaran masih simulasi dan belum terhubung ke payment gateway.
+- Tidak ada layanan donasi maupun kurir; pesanan diambil sendiri di kasir mitra.
+- CI hanya menguji dengan SQLite, sedangkan aplikasi memakai MySQL/MariaDB.
