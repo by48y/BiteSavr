@@ -178,9 +178,3 @@ routes/                                  Rute web dan scheduler
 tests/                                   Feature dan unit test PHP/JavaScript
 docs/screenshots/                        Tangkapan layar README
 ```
-
-## Keterbatasan
-
-- Pembayaran masih simulasi dan belum terhubung ke payment gateway.
-- Tidak ada layanan donasi maupun kurir; pesanan diambil sendiri di kasir mitra.
-- CI hanya menguji dengan SQLite, sedangkan aplikasi memakai MySQL/MariaDB.
