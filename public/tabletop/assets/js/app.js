@@ -16,15 +16,25 @@
     });
     document.querySelectorAll("[data-burger]").forEach(function (b) {
         b.addEventListener("click", function () {
-            document.body.classList.toggle("nav-open");
+            var isOpen = document.body.classList.toggle("nav-open");
+            b.setAttribute("aria-expanded", isOpen ? "true" : "false");
         });
     });
     document.addEventListener("click", function (e) {
-        if (
-            document.body.classList.contains("nav-open") &&
-            !e.target.closest(".sb,[data-burger]")
-        )
+        if (document.body.classList.contains("nav-open") && !e.target.closest(".sb,[data-burger]")) {
             document.body.classList.remove("nav-open");
+            document.querySelectorAll("[data-burger]").forEach(function (button) {
+                button.setAttribute("aria-expanded", "false");
+            });
+        }
+    });
+    document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape" || !document.body.classList.contains("nav-open")) return;
+        document.body.classList.remove("nav-open");
+        document.querySelectorAll("[data-burger]").forEach(function (button) {
+            button.setAttribute("aria-expanded", "false");
+            button.focus();
+        });
     });
     // table search and status filter
     document.querySelectorAll("[data-table]").forEach(function (t) {
@@ -149,6 +159,9 @@
         if (e.key === "Escape")
             document.querySelectorAll("[data-pd].open").forEach(function (w) {
                 w.classList.remove("open");
+                var button = w.querySelector("[data-pd-btn]");
+                button.setAttribute("aria-expanded", "false");
+                button.focus();
             });
     });
 })();

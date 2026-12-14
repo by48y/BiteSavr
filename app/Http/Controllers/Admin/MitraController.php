@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Rules\Coordinates;
 use App\Models\MitraProfile;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -12,14 +13,18 @@ class MitraController extends Controller
 {
     public function index(Request $request)
     {
+        $filters = $request->validate([
+            'search' => ['nullable', 'string', 'max:100'],
+            'status' => ['nullable', 'in:pending,verified,rejected'],
+        ]);
         $query = MitraProfile::withCount(['users', 'products']);
 
-        if ($request->filled('search')) {
-            $query->where('nama_usaha', 'like', '%' . $request->search . '%');
+        if (! empty($filters['search'])) {
+            $query->where('nama_usaha', 'like', '%'.$filters['search'].'%');
         }
 
-        if ($request->filled('status')) {
-            $query->where('status_verifikasi', $request->status);
+        if (! empty($filters['status'])) {
+            $query->where('status_verifikasi', $filters['status']);
         }
 
         $mitras = $query->latest()->paginate(10)->withQueryString();
@@ -37,7 +42,7 @@ class MitraController extends Controller
         $mitraData = $request->validate([
             'nama_usaha'       => ['required', 'string', 'max:150'],
             'alamat'           => ['required', 'string'],
-            'koordinat'        => ['nullable', 'string', 'max:100'],
+            'koordinat'        => ['nullable', 'string', 'max:100', new Coordinates],
             'no_telepon'       => ['nullable', 'string', 'max:20'],
             'email_usaha'      => ['nullable', 'email', 'max:150'],
             'deskripsi'        => ['nullable', 'string'],
@@ -77,7 +82,7 @@ class MitraController extends Controller
         $data = $request->validate([
             'nama_usaha'       => ['required', 'string', 'max:150'],
             'alamat'           => ['required', 'string'],
-            'koordinat'        => ['nullable', 'string', 'max:100'],
+            'koordinat'        => ['nullable', 'string', 'max:100', new Coordinates],
             'no_telepon'       => ['nullable', 'string', 'max:20'],
             'email_usaha'      => ['nullable', 'email', 'max:150'],
             'deskripsi'        => ['nullable', 'string'],

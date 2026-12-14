@@ -12,18 +12,22 @@ class UserController extends Controller
 {
     public function index(Request $request)
     {
+        $filters = $request->validate([
+            'search' => ['nullable', 'string', 'max:100'],
+            'role' => ['nullable', 'in:admin,mitra_manager,mitra_staff,konsumen'],
+        ]);
         $query = User::with('mitraProfile');
 
-        if ($request->filled('search')) {
-            $query->where(function ($q) use ($request) {
-                $q->where('nama', 'like', '%' . $request->search . '%')
-                  ->orWhere('name', 'like', '%' . $request->search . '%')
-                  ->orWhere('email', 'like', '%' . $request->search . '%');
+        if (! empty($filters['search'])) {
+            $query->where(function ($q) use ($filters) {
+                $q->where('nama', 'like', '%'.$filters['search'].'%')
+                    ->orWhere('name', 'like', '%'.$filters['search'].'%')
+                    ->orWhere('email', 'like', '%'.$filters['search'].'%');
             });
         }
 
-        if ($request->filled('role')) {
-            $query->where('role', $request->role);
+        if (! empty($filters['role'])) {
+            $query->where('role', $filters['role']);
         }
 
         $users = $query->latest()->paginate(15)->withQueryString();

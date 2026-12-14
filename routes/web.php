@@ -1,10 +1,12 @@
 <?php
 
+use App\Http\Controllers\Admin;
 use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\HomeController;
-use App\Http\Controllers\Admin;
 use App\Http\Controllers\Mitra;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\NotificationController;
 use Illuminate\Support\Facades\Route;
 
 // ========================================================
@@ -29,9 +31,13 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 // PESANAN & STRUK PELANGGAN
 // ========================================================
 Route::middleware('auth')->group(function () {
-    Route::get('/pesanan', [\App\Http\Controllers\OrderController::class, 'index'])->name('pesanan.index');
-    Route::post('/pesanan', [\App\Http\Controllers\OrderController::class, 'store'])->name('pesanan.store');
-    Route::get('/pesanan/{kode}', [\App\Http\Controllers\OrderController::class, 'show'])->name('pesanan.show');
+    Route::post('/notifications/{id}/read', [NotificationController::class, 'read'])->name('notifications.read');
+    Route::get('/pesanan', [OrderController::class, 'index'])->name('pesanan.index');
+    Route::post('/pesanan', [OrderController::class, 'store'])->name('pesanan.store');
+    Route::get('/pesanan/{kode}/pembayaran', [OrderController::class, 'pembayaran'])->name('pesanan.pembayaran');
+    Route::post('/pesanan/{kode}/bayar', [OrderController::class, 'simulasikanPembayaran'])->name('pesanan.bayar');
+    Route::post('/pesanan/{kode}/batalkan', [OrderController::class, 'batalkan'])->name('pesanan.batalkan');
+    Route::get('/pesanan/{kode}', [OrderController::class, 'show'])->name('pesanan.show');
 });
 
 // ========================================================
@@ -67,15 +73,16 @@ Route::prefix('mitra-dashboard')->name('mitra.')->middleware(['auth', 'role:mitr
     Route::get('transactions', [Mitra\TransactionController::class, 'index'])->name('transactions.index');
     Route::patch('transactions/{transaction}/status', [Mitra\TransactionController::class, 'updateStatus'])->name('transactions.updateStatus');
 
+    // Kasir untuk memverifikasi kode dan mencatat pengambilan pesanan.
+    Route::get('kasir', [Mitra\KasirController::class, 'index'])->name('kasir.index');
+    Route::post('kasir/verifikasi', [Mitra\KasirController::class, 'verifikasi'])->name('kasir.verifikasi');
+    Route::post('kasir/konfirmasi', [Mitra\KasirController::class, 'konfirmasi'])->name('kasir.konfirmasi');
+
     // Laporan Penjualan
+    Route::get('reports/export', [Mitra\ReportController::class, 'export'])->name('reports.export');
     Route::get('reports', [Mitra\ReportController::class, 'index'])->name('reports.index');
 
     // Profil Usaha
     Route::get('profile', [Mitra\ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('profile', [Mitra\ProfileController::class, 'update'])->name('profile.update');
 });
-
-// ========================================================
-// REDIRECT LAMA (backward compat)
-// ========================================================
-Route::redirect('/dashboard', '/admin')->middleware('auth');

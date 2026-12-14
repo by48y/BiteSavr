@@ -12,16 +12,28 @@
     <div class="card" style="margin-bottom:0">
         <form method="GET" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
             <div style="flex:1;min-width:200px">
+                <label for="search">Cari kode transaksi</label>
                 <input type="search" name="search" value="{{ request('search') }}" placeholder="Kode transaksi…"
+                    id="search"
                     style="width:100%;padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--tx);font-size:14px">
             </div>
-            <select name="status_bayar"
+            <label for="status_bayar">Pembayaran</label>
+            <select name="status_bayar" id="status_bayar"
                 style="padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--tx);font-size:14px">
-                <option value="">Semua Status</option>
+                <option value="">Semua</option>
                 <option value="pending" @selected(request('status_bayar') == 'pending')>Menunggu</option>
                 <option value="paid" @selected(request('status_bayar') == 'paid')>Lunas</option>
                 <option value="failed" @selected(request('status_bayar') == 'failed')>Gagal</option>
                 <option value="expired" @selected(request('status_bayar') == 'expired')>Kadaluarsa</option>
+            </select>
+            <label for="status_pengambilan">Pengambilan</label>
+            <select name="status_pengambilan" id="status_pengambilan"
+                style="padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--tx);font-size:14px">
+                <option value="">Semua</option>
+                <option value="belum_diambil" @selected(request('status_pengambilan') == 'belum_diambil')>Belum diambil</option>
+                <option value="sudah_diambil" @selected(request('status_pengambilan') == 'sudah_diambil')>Sudah diambil</option>
+                <option value="hangus" @selected(request('status_pengambilan') == 'hangus')>Hangus</option>
+                <option value="batal" @selected(request('status_pengambilan') == 'batal')>Dibatalkan</option>
             </select>
             <button type="submit" class="btn pri" style="height:38px">Filter</button>
         </form>

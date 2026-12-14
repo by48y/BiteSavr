@@ -2,12 +2,16 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Product extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'mitra_profile_id',
         'nama_produk',
@@ -53,6 +57,16 @@ class Product extends Model
             'harga_asli'   => 'decimal:2',
             'harga_diskon' => 'decimal:2',
         ];
+    }
+
+    /**
+     * Batasi produk aktif pada status tersedia, stok positif, dan waktu konsumsi mendatang.
+     */
+    public function scopeAktif(Builder $query): Builder
+    {
+        return $query->where('status', 'tersedia')
+            ->where('stok', '>', 0)
+            ->where('batas_waktu_konsumsi', '>', now());
     }
 
     public function mitraProfile(): BelongsTo

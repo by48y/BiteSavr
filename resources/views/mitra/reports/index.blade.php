@@ -8,6 +8,7 @@
             <p>Analisis pendapatan, pesanan, dan performa produk surplus Anda — {{ $mitra->nama_usaha }}.</p>
         </div>
         <div class="row">
+            <a href="{{ route('mitra.reports.export', request()->query()) }}" class="btn pri">Ekspor CSV</a>
             <button onclick="window.print()" class="btn" style="height:38px;display:inline-flex;align-items:center;gap:6px">
                 <span>🖨️</span> Cetak / Simpan PDF
             </button>
@@ -20,7 +21,7 @@
             style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">
             <div>
                 <label style="font-size:13px;font-weight:600;display:block;margin-bottom:4px">Rentang Periode</label>
-                <select name="period" id="periodSelect" onchange="toggleCustomDate()"
+                <select name="period" id="periodSelect"
                     style="padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--tx);font-size:14px">
                     <option value="hari_ini" @selected($period == 'hari_ini')>Hari Ini</option>
                     <option value="7_hari" @selected($period == '7_hari')>7 Hari Terakhir</option>
@@ -78,6 +79,18 @@
     </div>
 
     <div class="g g12">
+        <div class="card">
+            <h2 id="sales-chart-title" style="margin-bottom:14px">📈 Grafik Omset Harian — {{ $periodLabel }}</h2>
+            <div class="sales-chart" role="img" aria-labelledby="sales-chart-title">
+                @foreach ($chartData as $point)
+                    <div class="sales-chart__day" title="{{ $point['label'] }}: Rp{{ number_format($point['revenue'], 0, ',', '.') }}">
+                        <span class="sales-chart__bar" style="height: {{ $point['height'] }}%"></span>
+                        <small>{{ $point['label'] }}</small>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+
         {{-- Produk Terlaris --}}
         <div class="card">
             <h2 style="margin-bottom:14px">⭐ Produk Surplus Terlaris</h2>
@@ -187,37 +200,12 @@
         <div style="margin-top:16px">{{ $transactions->links() }}</div>
     </div>
 
-    <script>
-        function toggleCustomDate() {
-            const sel = document.getElementById('periodSelect').value;
-            document.getElementById('customDateRange').style.display = (sel === 'kustom') ? 'flex' : 'none';
-            if (sel !== 'kustom') {
-                document.getElementById('filterForm').submit();
-            }
-        }
-    </script>
+    @push('scripts')
+    @vite('resources/js/pages/mitra-reports.js')
+@endpush
 
-    <style>
-        @media print {
-
-            .sb,
-            .tb,
-            .ph .row,
-            #filterForm,
-            .tw form {
-                display: none !important;
-            }
-
-            .main {
-                margin-left: 0 !important;
-                width: 100% !important;
-            }
-
-            .card {
-                box-shadow: none !important;
-                border: 1px solid #ccc !important;
-            }
-        }
-    </style>
+    @push('styles')
+    @vite('resources/css/pages/mitra-reports.css')
+@endpush
 
 @endsection

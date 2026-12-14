@@ -11,18 +11,6 @@
             Kembali</a>
     </div>
 
-    @if ($errors->any())
-        <div
-            style="background:#fef2f2;border:1px solid #fecaca;color:#dc2626;padding:14px 18px;border-radius:12px;margin-bottom:16px;font-size:14px">
-            <b>Mohon perbaiki kesalahan berikut:</b>
-            <ul style="margin:8px 0 0 18px">
-                @foreach ($errors->all() as $e)
-                    <li>{{ $e }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-
     <div class="g g12">
         <div class="card">
             <h2 style="margin-bottom:20px">Informasi Usaha</h2>
@@ -119,30 +107,8 @@
         </div>
     </div>
 
-    <style>
-        .lbl-f {
-            display: block;
-            font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 5px;
-            color: var(--tx)
-        }
-
-        .inp-f {
-            width: 100%;
-            padding: 10px 14px;
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            background: var(--bg);
-            color: var(--tx);
-            font-size: 14px;
-            font-family: inherit
-        }
-
-        .inp-f:focus {
-            outline: none;
-            border-color: var(--acc)
-        }
-    </style>
+    @push('styles')
+    @vite('resources/css/pages/admin-mitra.css')
+@endpush
 
 @endsection

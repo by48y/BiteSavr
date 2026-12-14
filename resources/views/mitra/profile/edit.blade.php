@@ -9,22 +9,12 @@
         </div>
     </div>
 
-    @if ($errors->any())
-        <div
-            style="background:#fef2f2;border:1px solid #fecaca;color:#dc2626;padding:14px 18px;border-radius:12px;margin-bottom:16px;font-size:14px">
-            <ul style="margin:0 0 0 18px">
-                @foreach ($errors->all() as $e)
-                    <li>{{ $e }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-
     <div class="g g12">
         <div class="card">
             <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px">
                 @if ($mitra->foto_usaha)
-                    <img src="{{ Storage::url($mitra->foto_usaha) }}" alt="Foto usaha"
+                    <img src="{{ Storage::url($mitra->foto_usaha) }}" alt="Foto usaha" width="640" height="640"
+                        loading="lazy" decoding="async"
                         style="width:72px;height:72px;border-radius:14px;object-fit:cover;border:2px solid var(--line)">
                 @else
                     <div
@@ -88,7 +78,8 @@
                 <div style="margin-bottom:16px">
                     <label class="lbl-f">Foto Usaha <small style="color:var(--muted);font-weight:400">(opsional, JPG/PNG
                             max 2MB)</small></label>
-                    <input type="file" name="foto_usaha" accept="image/*" class="inp-f" style="padding:7px">
+                    <input type="file" name="foto_usaha" accept="image/jpeg,image/png,image/webp" class="inp-f"
+                        style="padding:7px">
                 </div>
                 <button type="submit" class="btn pri">Simpan Profil</button>
             </form>
@@ -111,30 +102,8 @@
         </div>
     </div>
 
-    <style>
-        .lbl-f {
-            display: block;
-            font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 5px;
-            color: var(--tx)
-        }
-
-        .inp-f {
-            width: 100%;
-            padding: 10px 14px;
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            background: var(--bg);
-            color: var(--tx);
-            font-size: 14px;
-            font-family: inherit
-        }
-
-        .inp-f:focus {
-            outline: none;
-            border-color: var(--acc)
-        }
-    </style>
+    @push('styles')
+    @vite('resources/css/pages/mitra-forms.css')
+@endpush
 
 @endsection

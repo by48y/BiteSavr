@@ -40,7 +40,7 @@
                     <td>
                         <form method="POST" action="{{ route('mitra.transactions.updateStatus', $t) }}" style="display:inline">
                             @csrf @method('PATCH')
-                            <select name="status_pengambilan" onchange="this.form.submit()"
+                            <select name="status_pengambilan" onchange="this.form.requestSubmit()"
                                 style="padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--tx);font-size:13px">
                                 <option value="belum_diambil" @selected($t->status_pengambilan=='belum_diambil')>Belum Diambil</option>
                                 <option value="sudah_diambil" @selected($t->status_pengambilan=='sudah_diambil')>Sudah Diambil</option>

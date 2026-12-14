@@ -11,18 +11,7 @@
             Kembali</a>
     </div>
 
-    @if ($errors->any())
-        <div
-            style="background:#fef2f2;border:1px solid #fecaca;color:#dc2626;padding:14px 18px;border-radius:12px;margin-bottom:16px;font-size:14px">
-            <ul style="margin:0 0 0 18px">
-                @foreach ($errors->all() as $e)
-                    <li>{{ $e }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-
-    <div class="card" style="max-width:680px">
+    <x-card class="card" style="max-width:680px">
         <form method="POST" action="{{ route('mitra.products.store') }}" enctype="multipart/form-data">
             @csrf
             <div class="g g2" style="gap:16px;margin-bottom:16px">
@@ -30,7 +19,7 @@
                     <label class="lbl-f">Nama Produk *</label>
                     <input type="text" name="nama_produk" value="{{ old('nama_produk') }}" required class="inp-f"
                         placeholder="Contoh: Nasi Rendang Set">
-                </div>
+                </x-card>
                 <div>
                     <label class="lbl-f">Kategori *</label>
                     <select name="kategori" required class="inp-f">
@@ -89,7 +78,8 @@
             <div style="margin-bottom:16px">
                 <label class="lbl-f">Foto Produk <small style="color:var(--muted);font-weight:400">(opsional, JPG/PNG max
                         2MB)</small></label>
-                <input type="file" name="foto" accept="image/*" class="inp-f" style="padding:7px">
+                <input type="file" name="foto" accept="image/jpeg,image/png,image/webp" class="inp-f"
+                    style="padding:7px">
             </div>
             <div style="display:flex;gap:10px;margin-top:4px">
                 <button type="submit" class="btn pri">Simpan Produk</button>
@@ -98,30 +88,8 @@
         </form>
     </div>
 
-    <style>
-        .lbl-f {
-            display: block;
-            font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 5px;
-            color: var(--tx)
-        }
-
-        .inp-f {
-            width: 100%;
-            padding: 10px 14px;
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            background: var(--bg);
-            color: var(--tx);
-            font-size: 14px;
-            font-family: inherit
-        }
-
-        .inp-f:focus {
-            outline: none;
-            border-color: var(--acc)
-        }
-    </style>
+    @push('styles')
+    @vite('resources/css/pages/mitra-forms.css')
+@endpush
 
 @endsection

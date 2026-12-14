@@ -11,13 +11,13 @@ class TransactionController extends Controller
 {
     public function index(Request $request)
     {
-        $mitra = Auth::user()->mitraProfile ?? abort(403);
+        $mitra = Auth::user()->mitraProfile()->first() ?? abort(403);
 
         $query = Transaction::with(['user', 'product'])
-            ->whereHas('product', fn($q) => $q->where('mitra_profile_id', $mitra->id));
+            ->whereHas('product', fn ($q) => $q->where('mitra_profile_id', $mitra->id));
 
         if ($request->filled('search')) {
-            $query->where('kode_transaksi', 'like', '%' . $request->search . '%');
+            $query->where('kode_transaksi', 'like', '%'.$request->search.'%');
         }
 
         if ($request->filled('status_bayar')) {
@@ -31,16 +31,25 @@ class TransactionController extends Controller
 
     public function updateStatus(Request $request, Transaction $transaction)
     {
-        $mitra = Auth::user()->mitraProfile ?? abort(403);
-
-        // Pastikan transaksi milik mitra ini
-        if ($transaction->product->mitra_profile_id !== $mitra->id) {
-            abort(403);
-        }
+        $this->authorize('update', $transaction);
 
         $data = $request->validate([
             'status_pengambilan' => ['required', 'in:belum_diambil,sudah_diambil,batal'],
         ]);
+
+        if ($data['status_pengambilan'] === 'batal' && $transaction->status_bayar === 'pending') {
+            return back()->with('error', 'Pesanan pending harus dibatalkan oleh konsumen agar stok dikembalikan.');
+        }
+
+        // Cegah jalur ubah status lama melewati syarat pembayaran kasir.
+        if ($data['status_pengambilan'] === 'sudah_diambil' && $transaction->status_bayar !== 'paid') {
+            return back()->with('error', 'Pengambilan hanya dapat dikonfirmasi untuk transaksi yang sudah lunas.');
+        }
+
+        // Catat waktu saat pertama diambil, termasuk data lama yang belum memiliki waktu.
+        if ($data['status_pengambilan'] === 'sudah_diambil' && ! $transaction->diambil_pada) {
+            $data['diambil_pada'] = now();
+        }
 
         $transaction->update($data);
 

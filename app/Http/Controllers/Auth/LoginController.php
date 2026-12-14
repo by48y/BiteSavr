@@ -6,7 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class LoginController extends Controller
@@ -25,15 +26,24 @@ class LoginController extends Controller
             'email'    => ['required', 'email'],
             'password' => ['required'],
         ]);
+        // Gabungkan email dan IP agar percobaan dibatasi per akun sekaligus sumbernya.
+        $throttleKey = Str::transliterate(Str::lower($credentials['email']).'|'.$request->ip());
+        $gagalLogin = ['email' => 'Email atau password salah.'];
+
+        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
+            throw ValidationException::withMessages($gagalLogin);
+        }
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
+            RateLimiter::clear($throttleKey);
             $request->session()->regenerate();
+
             return $this->redirectByRole(Auth::user());
         }
 
-        throw ValidationException::withMessages([
-            'email' => 'Email atau password salah.',
-        ]);
+        RateLimiter::hit($throttleKey, 60);
+
+        throw ValidationException::withMessages($gagalLogin);
     }
 
     public function logout(Request $request)

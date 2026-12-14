@@ -1,239 +1,167 @@
-# BiteSavr — Surplus Food Marketplace Pekanbaru
+# BiteSavr
 
-> **BiteSavr** adalah platform marketplace makanan surplus berdiskon dan penyelamatan pangan dari hotel, restoran, kafe, dan bakery di Kota Pekanbaru guna mewujudkan ekosistem *Zero Food Waste*.
+[![Automated tests](https://github.com/by48y/BiteSavr/actions/workflows/tests.yml/badge.svg)](https://github.com/by48y/BiteSavr/actions/workflows/tests.yml)
 
----
+BiteSavr adalah marketplace komersial makanan surplus berdiskon untuk Pekanbaru. Konsumen memesan dan membayar secara online, lalu mengambil pesanan sendiri di kasir mitra. **BiteSavr tidak menyediakan donasi maupun kurir.**
 
-## 📋 Daftar Isi
-1. [Tentang Platform](#tentang-platform)
-2. [Fitur Unggulan](#fitur-unggulan)
-3. [Arsitektur & Matriks Hak Akses (Multi-Role)](#arsitektur--matriks-hak-akses-multi-role)
-4. [Teknologi yang Digunakan](#teknologi-yang-digunakan)
-5. [Struktur Direktori Utama](#struktur-direktori-utama)
-6. [Panduan Instalasi & Menjalankan Aplikasi](#panduan-instalasi--menjalankan-aplikasi)
-7. [Konfigurasi Google OAuth](#konfigurasi-google-oauth)
-8. [Daftar Akun Pengguna & Kredensial](#daftar-akun-pengguna--kredensial)
-9. [Pengujian Otomatis (Automated Testing)](#pengujian-otomatis-automated-testing)
+## Tangkapan layar
 
----
+| Beranda | Katalog |
+| --- | --- |
+| ![Beranda BiteSavr](docs/screenshots/home.png) | ![Katalog BiteSavr](docs/screenshots/katalog.png) |
 
-## 🌟 Tentang Platform
+## Fitur menurut aktor
 
-Setiap hari, hotel, restoran, dan toko roti berkualitas memproduksi makanan layak konsumsi berlebih yang berisiko terbuang saat jam operasional berakhir. BiteSavr hadir sebagai jembatan antara **Mitra Kuliner** dan **Pelanggan**:
-- **Mitra** dapat menjual makanan surplus berkualitas dengan diskon hingga 70% sebelum waktu kelayakan konsumsi habis, mengubah potensi kerugian menjadi pendapatan tambahan.
-- **Pelanggan** mendapatkan makanan berkualitas hotel/restoran dengan harga terjangkau.
-- **Admin** memfasilitasi verifikasi mitra, pemantauan transaksi, dan memastikan ekosistem berjalan aman dan terpercaya.
+- **Tamu:** melihat deal aktif, mencari dan menyaring katalog, serta melihat lokasi mitra.
+- **Konsumen:** checkout dengan stok terkunci, pembayaran simulasi QRIS/transfer/e-wallet, riwayat dan struk QR, pembatalan sebelum dibayar, serta notifikasi pesanan siap diambil.
+- **Mitra manager/staff:** mengelola produk surplus, memproses transaksi, memvalidasi QR/kode di kasir, melihat laporan dan ekspor CSV, serta menerima notifikasi pesanan baru.
+- **Admin:** mengelola pengguna dan mitra, memverifikasi mitra, serta memantau statistik dan transaksi platform.
 
----
+## Arsitektur singkat
 
-## 🚀 Fitur Unggulan
+Laravel menangani autentikasi berbasis role, validasi, kebijakan akses, transaksi database, dan query katalog. Blade merender halaman, sedangkan JavaScript native menangani interaksi katalog, peta, dan countdown. Pembayaran saat ini berupa simulasi dua langkah melalui `PaymentService`, sehingga integrasi gateway dapat menggantikan layanan tersebut tanpa mengubah proses checkout.
 
-### 1. Pelanggan (Konsumen)
-- **Halaman Beranda Interaktif**: Animasi *scrollytelling* interaktif, visualisasi kantong penyelamat, dampak lingkungan real-time (porsi terselamatkan, kg makanan, estimasi rupiah dihemat), serta peta sebaran mitra kuliner Pekanbaru.
-- **Katalog Deal Real-Time**:
-  - Filter kategori makanan (Nasi & Lauk, Roti & Kue, Seafood, Minuman, Mie & Pasta, Lainnya).
-  - Pencarian makanan atau restoran.
-  - Urutkan berdasarkan waktu segera berakhir, harga termurah, diskon terbesar, atau jarak terdekat.
-  - Fitur **"Dekat saya"** yang mengkalkulasi jarak GPS penjemputan dari lokasi pengguna di Pekanbaru.
-  - Bilah indikator waktu visual (*meter countdown timer*) dan deteksi stok menipis.
-- **Otentikasi Google OAuth & Email**: Login 1-klik menggunakan akun Google resmi pelanggan.
-- **Pemesanan & Struk Digital**: Riwayat pesanan dilengkapi struk digital dan **QR Code dinamis** untuk diverifikasi langsung di kasir mitra saat penjemputan makanan.
-
-### 2. Mitra (Penjual Makanan Surplus / Seller Dashboard)
-- **Dashboard Khusus Mitra**: Dibangun dengan template *Tabletop* berdesain modern, elegan, responsif, dan mendukung mode gelap (*dark mode*).
-- **Manajemen Produk Surplus**:
-  - Tambah, edit, dan hapus menu surplus.
-  - Kalkulasi otomatis persentase diskon saat menginput harga normal dan harga promo.
-  - Penentuan batas waktu kelayakan konsumsi (*countdown*) dan titik penjemputan (misal: "Meja kasir lantai 1").
-  - Unggah foto produk surplus.
-- **Manajemen Transaksi Penjemputan**:
-  - Melihat daftar pesanan pelanggan yang masuk.
-  - Validasi penukaran kode pesanan / QR Code kasir dan pembaruan status pesanan (*diambil* / *selesai*).
-- **Laporan Penjualan**: Rekapitulasi omzet dan kuantitas produk terselamatkan berdasarkan rentang tanggal.
-- **Pengaturan Profil Toko**: Kelola nama usaha, alamat fisik, titik koordinat GPS, kontak, jam operasional, dan deskripsi restoran.
-
-### 3. Administrator (Super User Control Panel)
-- **Panel Admin Terpusat**:
-  - Ringkasan metrik platform (total omzet mitra, total porsi terselamatkan, total mitra aktif, dan transaksi).
-  - **Kelola Mitra**: Pendaftaran mitra baru (yang otomatis membuatkan akun Manager untuk mitra tersebut), edit profil mitra, dan fitur verifikasi status 1-klik (*verified* / *pending*).
-  - **Kelola Pengguna**: CRUD akun admin, manager mitra, staff, dan konsumen.
-  - **Monitoring Produk & Transaksi**: Pengawasan katalog produk aktif dan lalu lintas transaksi seluruh mitra di Kota Pekanbaru.
-
----
-
-## 🔐 Arsitektur & Matriks Hak Akses (Multi-Role)
-
-Sistem otentikasi menerapkan **Role-Based Access Control (RBAC)** dengan middleware kustom `RoleMiddleware` (`role:admin` dan `role:mitra_manager,mitra_staff`).
-
-| Halaman / Fitur | Tamu (Guest) | Pelanggan (`konsumen`) | Mitra (`mitra_manager`, `mitra_staff`) | Admin (`admin`) |
-| :--- | :---: | :---: | :---: | :---: |
-| Beranda (`/`) | ✅ | ✅ | ✅ | ✅ |
-| Katalog Deal (`/katalog`) | ✅ | ✅ | ✅ | ✅ |
-| Checkout & Beli Makanan | ❌ (Diwajibkan Login) | ✅ | ❌ | ❌ |
-| Riwayat Pesanan & Struk QR (`/pesanan`) | ❌ | ✅ | ❌ | ❌ |
-| Dashboard Mitra (`/mitra-dashboard/*`) | ❌ (403) | ❌ (403) | ✅ | ❌ (403) |
-| Dashboard Admin (`/admin/*`) | ❌ (403) | ❌ (403) | ❌ (403) | ✅ |
-
----
-
-## 🛠 Teknologi yang Digunakan
-
-- **Backend Framework**: [Laravel 12.x](https://laravel.com) (PHP 8.2+)
-- **Database**: MySQL / MariaDB (Didukung SQLite untuk Automated Test Suite in-memory)
-- **Otentikasi & OAuth**: `laravel/socialite` (Google OAuth 2.0) & Session Authentication
-- **Frontend & Styling**: Blade Templating, Vanilla CSS Custom Properties, Google Fonts (Poppins, Inter, Archivo)
-- **Dashboard UI**: Tabletop Dashboard Theme (Sidebar modular, Dark/Light theme toggle)
-- **Local Dev Stack**: Laragon / Apache / Composer
-
----
-
-## 📁 Struktur Direktori Utama
-
-```text
-bitesavr/
-├── app/
-│   ├── Http/
-│   │   ├── Controllers/
-│   │   │   ├── Admin/             # Controller Dashboard Admin (Mitra, User, Product, Transaction)
-│   │   │   ├── Auth/              # LoginController & GoogleController (OAuth)
-│   │   │   ├── Mitra/             # Controller Dashboard Mitra (Product, Transaction, Report, Profile)
-│   │   │   ├── HomeController.php # Beranda & Katalog deal real-time
-│   │   │   └── OrderController.php# Pemesanan pelanggan & Struk QR
-│   │   └── Middleware/
-│   │       └── RoleMiddleware.php # Middleware RBAC multi-role
-│   └── Models/
-│       ├── MitraProfile.php       # Profil unit usaha kuliner mitra
-│       ├── Product.php            # Produk makanan surplus
-│       ├── Transaction.php        # Transaksi pemesanan & struk
-│       └── User.php               # Model pengguna multi-role
-├── database/
-│   ├── migrations/                # Skema tabel users, mitras, products, transactions
-│   └── seeders/DatabaseSeeder.php # Seeder akun admin, 5 mitra kuliner, 14 produk deal, & pelanggan
-├── resources/views/
-│   ├── admin/                     # View dashboard panel admin
-│   ├── auth/                      # Form login modern
-│   ├── errors/                    # Halaman 403 & 404 bertema BiteSavr
-│   ├── layouts/                   # Layout dashboard admin & mitra
-│   ├── mitra/                     # View dashboard mitra (produk, pesanan, profil, laporan)
-│   └── public/                    # Halaman beranda, katalog, pesanan, dan struk digital
-├── routes/
-│   └── web.php                    # Definisi seluruh rute aplikasi terproteksi role
-└── tests/Feature/
-    └── MultiRoleSystemTest.php    # Automated feature test alur multi-role
+```mermaid
+erDiagram
+    MITRA_PROFILES ||--o{ USERS : memiliki
+    MITRA_PROFILES ||--o{ PRODUCTS : menawarkan
+    USERS ||--o{ TRANSACTIONS : membuat
+    PRODUCTS ||--o{ TRANSACTIONS : dipesan
 ```
 
----
+```mermaid
+sequenceDiagram
+    actor Konsumen
+    participant App as BiteSavr
+    participant DB as MySQL
+    actor Mitra
+    Konsumen->>App: Checkout produk dan jumlah
+    App->>DB: Kunci produk, validasi mitra/stok, cadangkan stok
+    App->>DB: Simpan transaksi pending (batas bayar 10 menit)
+    App-->>Konsumen: Tampilkan pilihan metode pembayaran
+    Konsumen->>App: Simulasikan pembayaran
+    App->>DB: Tandai paid dan simpan metode
+    App-->>Konsumen: Struk/QR untuk pengambilan
+    Mitra->>App: Verifikasi QR/kode di kasir
+    App->>DB: Catat pesanan sudah diambil
+```
 
-## 💻 Panduan Instalasi & Menjalankan Aplikasi
+Produk kedaluwarsa dan pembayaran tertunda diproses oleh command `bitesavr:expire`, yang dijadwalkan setiap menit.
 
-### 1. Kloning Repositori & Masuk ke Direktori
+## Teknologi
+
+- Laravel 13, PHP 8.3, Blade, Eloquent.
+- MySQL/MariaDB untuk aplikasi; SQLite dan MySQL 8.0 untuk tes otomatis.
+- JavaScript native, CSS, dan Vite.
+- Laravel Socialite untuk Google OAuth opsional.
+- Leaflet/OpenStreetMap untuk peta mitra.
+
+## Instalasi lokal
+
+Prasyarat: PHP 8.3 beserta ekstensi PDO MySQL/SQLite dan GD-WebP, Composer, Node.js 22, npm, serta MySQL/MariaDB. Buat database MySQL kosong, lalu clone repository:
+
 ```powershell
-cd D:\PENYIMPANAN1\PCR\Sem3\BPF\laragon\www\bitesavr
+git clone https://github.com/by48y/BiteSavr.git
+cd BiteSavr
+Copy-Item .env.example .env
+notepad .env
 ```
 
-### 2. Salin Berkas `.env` & Buat Database
-Pastikan database MySQL bernama `bitesavr_db` telah dibuat di phpMyAdmin / HeidiSQL Laragon.
+Atur `DB_*`, `APP_URL`, dan `DEMO_PASSWORD` di `.env`. `DEMO_PASSWORD` harus berupa kata sandi lokal minimal 16 karakter; jangan masukkan kredensial sungguhan ke README atau repository. Setelah database tersedia, jalankan setup sekali:
 
-Konfigurasi database di file `.env`:
-```env
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=bitesavr_db
-DB_USERNAME=root
-DB_PASSWORD=
-```
-
-### 3. Migrasi & Seed Database
-Jalankan migrasi dan seeder untuk membuat tabel dan data awal:
 ```powershell
-php artisan migrate:fresh --seed
+composer setup
 ```
 
-### 4. Buat Symlink Storage
-Agar foto produk mitra dapat diakses oleh publik:
-```powershell
-php artisan storage:link
-```
+`composer setup` memasang dependency, membuat application key, menjalankan migrasi dan seeder demo, membuat `storage:link`, memasang dependency frontend, dan membangun aset Vite. Seeder demo hanya berjalan di lingkungan non-production.
 
-### 5. Jalankan Server Aplikasi
+Jalankan server pengembangan:
+
 ```powershell
 php artisan serve
 ```
-Akses aplikasi melalui browser: **`http://localhost:8000`**
 
----
+Buka `http://localhost:8000`. Untuk hot reload saat mengembangkan frontend, jalankan `npm run dev` di terminal terpisah. Untuk mengulang database demo dari awal, gunakan `php artisan migrate:fresh --seed` **hanya pada database lokal**; perintah ini menghapus seluruh data.
 
-## 🔑 Konfigurasi Google OAuth
+### Akun demo
 
-Untuk mengaktifkan login Google:
-1. Buka [Google Cloud Console Credentials](https://console.cloud.google.com/apis/credentials).
-2. Buat **OAuth client ID** bertipe **Web application**.
-3. Daftarkan **Authorized redirect URIs**:
-   ```text
-   http://localhost:8000/auth/google/callback
-   ```
-4. Tambahkan kredensial ke file `.env`:
-   ```env
-   GOOGLE_CLIENT_ID=your-google-client-id
-   GOOGLE_CLIENT_SECRET=your-google-client-secret
-   GOOGLE_REDIRECT_URI=http://localhost:8000/auth/google/callback
-   ```
-5. Bersihkan cache:
-   ```powershell
-   php artisan config:clear
-   ```
+Seeder membuat akun demo berikut. Semuanya menggunakan nilai `DEMO_PASSWORD` yang Anda atur sendiri di `.env` lokal.
 
-*Catatan: Jika dijalankan di lingkungan lokal tanpa konfigurasi Google OAuth, sistem memiliki fallback otomatis yang langsung memasukkan pengguna sebagai Pelanggan tanpa hambatan error 401.*
+| Role | Email |
+| --- | --- |
+| Admin | `admin@bitesavr.id` |
+| Mitra manager 1–5 | `mitra1@bitesavr.id` – `mitra5@bitesavr.id` |
+| Konsumen | `pelanggan@bitesavr.id` |
 
----
+## Google OAuth (opsional)
 
-## 👥 Daftar Akun Pengguna & Kredensial
+Buat OAuth client jenis Web application di Google Cloud Console, lalu tambahkan callback `https://domain-anda/auth/google/callback` ke daftar Authorized redirect URIs dan isi `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, serta `GOOGLE_REDIRECT_URI` di `.env`. Setelah mengubah konfigurasi, jalankan `php artisan config:clear`.
 
-*Password default untuk seluruh akun email di bawah ini adalah: **`password123`***
-
-| Role | Nama Pengguna | Email | Target Dashboard |
-| :--- | :--- | :--- | :--- |
-| **Admin** | Admin BiteSavr | `admin@bitesavr.id` | `/admin` |
-| **Mitra 1** | H. Buyung (Resto Padang Sederhana) | `mitra1@bitesavr.id` | `/mitra-dashboard` |
-| **Mitra 2** | Chef Robert Lim (Hotel Pekanbaru Bakery) | `mitra2@bitesavr.id` | `/mitra-dashboard` |
-| **Mitra 3** | Bambang Irawan (Seafood Riau Bahari) | `mitra3@bitesavr.id` | `/mitra-dashboard` |
-| **Mitra 4** | Dimas Prasetyo (Kafe Senja) | `mitra4@bitesavr.id` | `/mitra-dashboard` |
-| **Mitra 5** | Siti Rohimah (Warung Ayam Kampung) | `mitra5@bitesavr.id` | `/mitra-dashboard` |
-| **Pelanggan** | Budi Santoso | `pelanggan@bitesavr.id` | `/katalog` |
-| **Pelanggan (Google)** | Akun Google Pengguna | *(OAuth Google)* | `/katalog` |
-
-*(Rincian lengkap kredensial dapat dibaca di berkas `AKUN_PENGGUNA.md`)*
-
----
-
-## 🧪 Pengujian Otomatis (Automated Testing)
-
-Proyek ini dilengkapi dengan Automated Feature Test suite yang memvalidasi integritas autentikasi, isolasi hak akses role, serta alur pemesanan makanan:
+## Tes otomatis
 
 ```powershell
 php artisan test
+npm test
 ```
 
-### Hasil Uji:
+Feature test mencakup login/throttle, akses role, checkout dan perebutan stok terakhir, produk kedaluwarsa, kasir/QR, serta command expiry. Unit test mencakup persentase diskon dan jarak Haversine. GitHub Actions menjalankan tes pada setiap push dan pull request menggunakan PHP 8.3, SQLite, dan MySQL 8.0.
+
+## Deploy shared hosting atau VPS
+
+1. Arahkan document root domain ke direktori `public/`; jangan paparkan root repository atau `.env` ke web.
+2. Set `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://domain-anda`, kredensial database production, dan `SESSION_SECURE_COOKIE=true`. Pasang sertifikat TLS/HTTPS.
+3. Build aset pada pipeline/development machine (`npm ci && npm run build`), lalu deploy source dan `public/build`.
+4. Di server, jalankan:
+
+   ```sh
+   composer install --no-dev --prefer-dist --optimize-autoloader
+   php artisan migrate --force
+   php artisan storage:link
+   php artisan optimize
+   ```
+
+   Jangan jalankan `composer setup` atau seeder demo di production.
+5. Beri user PHP-FPM/web server hak tulis pada `storage/` dan `bootstrap/cache/`. Contoh VPS (sesuaikan user/group hosting; jangan gunakan permission `777`):
+
+   ```sh
+   chown -R deploy:www-data storage bootstrap/cache
+   chmod -R ug+rwX storage bootstrap/cache
+   ```
+
+6. Jalankan scheduler setiap menit dengan cron:
+
+   ```cron
+   * * * * * cd /var/www/bitesavr && /usr/bin/php artisan schedule:run >> /dev/null 2>&1
+   ```
+
+   Untuk pengembangan lokal, gunakan `php artisan schedule:work`.
+7. `.env.example` memakai queue database. Jika memakai driver tersebut di production, jalankan worker persisten di VPS melalui Supervisor/systemd:
+
+   ```sh
+   php artisan queue:work --sleep=3 --tries=3 --timeout=90
+   ```
+
+   Hosting yang tidak mendukung worker dapat menggunakan `QUEUE_CONNECTION=sync` selama pekerjaan asynchronous tidak diperlukan. Setelah deploy kode baru, jalankan `php artisan queue:restart` untuk worker yang dikelola Supervisor.
+
+Setelah memperbarui `.env` atau rute di production, gunakan `php artisan optimize:clear` sebelum membangun ulang cache dengan `php artisan optimize`. Pastikan backup database dan sertifikat HTTPS aktif.
+
+## Struktur repository
+
 ```text
-PASS Tests\Unit\ExampleTest
-✓ that true is true
-
-PASS Tests\Feature\ExampleTest
-✓ the application returns a successful response
-
-PASS Tests\Feature\MultiRoleSystemTest
-✓ guest can access home and katalog
-✓ konsumen cannot access admin or mitra dashboard
-✓ mitra can access mitra dashboard and reports but not admin
-✓ admin can access admin dashboard and mitra management
-✓ pelanggan can order food and stock is reduced
-
-Tests: 7 passed (17 assertions)
+app/
+  Http/Controllers/{Admin,Auth,Mitra}/   Controller per peran
+  Models/                                User, MitraProfile, Product, Transaction
+  Policies/                              Otorisasi model
+  Services/                              Pembayaran dan alur transaksi
+database/
+  factories/                             Factory model untuk pengujian
+  migrations/                            Skema database
+  seeders/                               Data demo lokal
+resources/
+  css/                                   Design system dan CSS per halaman
+  js/                                    Modul interaksi native
+  views/                                 Blade publik, admin, dan mitra
+routes/                                  Rute web dan scheduler
+tests/                                   Feature dan unit test PHP/JavaScript
+docs/screenshots/                        Tangkapan layar README
 ```
-
----
-
-## 📄 Lisensi
-Hak Cipta © 2026 **BiteSavr**. Seluruh hak cipta dilindungi undang-undang.
