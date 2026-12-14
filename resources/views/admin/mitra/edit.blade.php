@@ -18,7 +18,7 @@
             <ul style="margin:8px 0 0 18px">
                 @foreach ($errors->all() as $e)
                     <li>{{ $e }}</li>
-                @endforelse
+                @endforeach
             </ul>
         </div>
     @endif
