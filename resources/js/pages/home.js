@@ -68,7 +68,8 @@ function updateStory() {
     const rect = bagStory.getBoundingClientRect();
     const progress = clamp(-rect.top, 0, rect.height - innerHeight);
     const colorProgress = ease(clamp(progress, 0.1, 0.3));
-    stage.style.background = `rgb(${mix(28, 244, colorProgress)},${mix(28, 250, colorProgress)},${mix(28, 245, colorProgress)})`;
+    stage.style.background = `rgb(${mix(24, 244, colorProgress)},${mix(39, 248, colorProgress)},${mix(30, 242, colorProgress)})`;
+    stage.classList.toggle('is-light', colorProgress > 0.5);
     firstTitle.style.opacity = 1 - clamp(progress, 0.08, 0.18);
     secondTitle.style.opacity = clamp(progress, 0.16, 0.28);
     hint.style.opacity = 0.75 * (1 - clamp(progress, 0, 0.06));

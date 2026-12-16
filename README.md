@@ -93,6 +93,8 @@ Seeder membuat akun demo berikut. Semuanya menggunakan nilai `DEMO_PASSWORD` yan
 | Mitra manager 1–5 | `mitra1@bitesavr.id` – `mitra5@bitesavr.id` |
 | Konsumen | `pelanggan@bitesavr.id` |
 
+Akun pengunjung untuk mencoba checkout lokal/demo: `demo@bitesavr.id` dengan kata sandi `BiteSavr-Pengunjung-2026!`. Akun ini hanya berperan sebagai konsumen.
+
 ## Google OAuth (opsional)
 
 Buat OAuth client jenis Web application di Google Cloud Console, lalu tambahkan callback `https://domain-anda/auth/google/callback` ke daftar Authorized redirect URIs dan isi `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, serta `GOOGLE_REDIRECT_URI` di `.env`. Setelah mengubah konfigurasi, jalankan `php artisan config:clear`.
@@ -144,6 +146,12 @@ Feature test mencakup login/throttle, akses role, checkout dan perebutan stok te
    Hosting yang tidak mendukung worker dapat menggunakan `QUEUE_CONNECTION=sync` selama pekerjaan asynchronous tidak diperlukan. Setelah deploy kode baru, jalankan `php artisan queue:restart` untuk worker yang dikelola Supervisor.
 
 Setelah memperbarui `.env` atau rute di production, gunakan `php artisan optimize:clear` sebelum membangun ulang cache dengan `php artisan optimize`. Pastikan backup database dan sertifikat HTTPS aktif.
+
+## Deploy demo gratis di Render
+
+Repository ini menyertakan `Dockerfile` dan `render.yaml` untuk membuat demo di region Singapura. Hubungkan repo GitHub ke Render, pilih **New > Blueprint**, lalu gunakan `render.yaml`. Build membuat database SQLite berisi data seeder; setelah build pertama, akun pengunjungnya adalah `demo@bitesavr.id` / `BiteSavr-Pengunjung-2026!`.
+
+Konfigurasi Free ditujukan untuk demo/preview. Service tidur setelah 15 menit tanpa trafik dan perlu waktu untuk bangun kembali. SQLite tersimpan di filesystem sementara, jadi perubahan data akan kembali ke data demo saat service restart atau redeploy. Jangan masukkan transaksi maupun data pelanggan sungguhan ke deployment ini.
 
 ## Struktur repository
 

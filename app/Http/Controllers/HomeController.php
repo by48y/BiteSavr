@@ -187,6 +187,26 @@ class HomeController extends Controller
             ])
             ->values();
 
+        if ($request->expectsJson()) {
+            return response()->json([
+                'products' => $productsJson->values(),
+                'mapDeals' => $mapDeals,
+                'categoryCounts' => $categoryCounts->toArray(),
+                'pagination' => [
+                    'total' => $products->total(),
+                    'currentPage' => $products->currentPage(),
+                    'lastPage' => $products->lastPage(),
+                ],
+                'filters' => [
+                    'q' => $filters['q'],
+                    'k' => $filters['kat'] ?? '',
+                    'u' => $filters['urut'],
+                    'pos' => isset($filters['lat'], $filters['lng']),
+                ],
+                'position' => [(float) ($filters['lat'] ?? 0.5071), (float) ($filters['lng'] ?? 101.4478)],
+            ]);
+        }
+
         $categories = [
             'nasi' => 'Nasi & Lauk',
             'roti_kue' => 'Roti & Kue',

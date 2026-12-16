@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black:wght@400&family=Archivo:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('tabletop/assets/css/app.css') }}">
 @stack('styles')
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232E9E5B'/><text x='32' y='42' font-family='Arial' font-size='30' font-weight='700' text-anchor='middle' fill='white'>M</text></svg>">
+<link rel="icon" type="image/png" href="{{ asset('images/bitesavr-mark.png') }}">
 </head>
 <body data-app="bitesavr">
 <a class="bs-skip-link" href="#main">Lewati ke konten utama</a>
@@ -19,7 +19,7 @@
     {{-- SIDEBAR MITRA --}}
     <aside class="sb" id="sidebar" aria-label="Navigasi mitra">
         <a class="brand" href="{{ route('mitra.dashboard') }}">
-            <span class="mk" style="background:#2E9E5B">M</span>
+            <span class="mk"><img src="{{ asset('images/bitesavr-mark.png') }}" alt=""></span>
             <span>{{ auth()->user()->mitraProfile?->nama_usaha ?? 'Mitra' }}<small>Dashboard Mitra</small></span>
         </a>
         <nav class="nav">

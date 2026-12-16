@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Struk Pengambilan #{{ $transaction->kode_transaksi }} | BiteSavr</title>
+<link rel="icon" type="image/png" href="{{ asset('images/bitesavr-mark.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;600;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
@@ -23,7 +24,7 @@
 <x-page-feedback />
 <x-card class="struk">
     <div class="struk-top">
-        <div class="logo">Bite<b>Savr</b></div>
+        <div class="logo bs-brand-lockup"><img class="bs-brand-mark" src="{{ asset('images/bitesavr-mark.png') }}" alt=""><span>Bite<b>Savr</b></span></div>
         <h1 class="struk-title">Struk Pengambilan Makanan Surplus</h1>
         @if($transaction->status_pengambilan === 'sudah_diambil')
             <x-badge class="badge-status" variant="success">✓ Sudah Diambil</x-badge>

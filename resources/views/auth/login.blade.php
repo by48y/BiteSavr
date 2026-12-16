@@ -5,6 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Login | BiteSavr</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/bitesavr-mark.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,7 +15,7 @@
 <body>
     <a class="bs-skip-link" href="#main">Lewati ke formulir masuk</a>
     <main class="box" id="main">
-        <div class="logo">Bite<b>Savr</b></div>
+        <div class="logo bs-brand-lockup"><img class="bs-brand-mark" src="{{ asset('images/bitesavr-mark.png') }}" alt=""><span>Bite<b>Savr</b></span></div>
         <p class="sub">Surplus food marketplace Pekanbaru</p>
         <h1>Masuk ke Dashboard</h1>
 

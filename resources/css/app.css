@@ -428,3 +428,70 @@
         }
     }
 }
+
+/* Shared tactile button behavior for storefront, auth and checkout pages. */
+:is(.btn,.bs-button,.btn-main,.btn-google,.btn-ghost,.k-x,.pg,.ib,.av,.cancel,.bs-notification-bell summary,.k-links a,.bs-footer__cta,.k-select-trigger,.k-select-option):not(:disabled){
+    transform:translateY(0);
+    transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s cubic-bezier(.2,.8,.2,1),filter .22s,border-color .22s,background-color .22s,color .22s;
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+}
+:is(.btn,.bs-button,.btn-main,.btn-google,.btn-ghost,.k-x,.pg,.ib,.av,.cancel,.bs-notification-bell summary,.k-links a,.bs-footer__cta,.k-select-trigger,.k-select-option):not(:disabled):hover{
+    transform:translateY(-2px);
+    filter:saturate(1.08);
+}
+:is(.btn,.bs-button,.btn-main,.btn-google,.btn-ghost,.k-x,.pg,.ib,.av,.cancel,.bs-notification-bell summary,.k-links a,.bs-footer__cta,.k-select-trigger,.k-select-option):not(:disabled):active{
+    transform:none;
+    filter:brightness(.97);
+    transition-duration:.08s;
+}
+:is(.btn,.bs-button,.btn-main,.btn-google,.btn-ghost,.k-x,.pg,.ib,.av,.cancel,.bs-notification-bell summary,.k-select-trigger,.k-select-option):disabled{
+    transform:none;
+    filter:none;
+    box-shadow:none;
+    cursor:not-allowed;
+}
+@media(prefers-reduced-motion:reduce){
+    :is(.btn,.bs-button,.btn-main,.btn-google,.btn-ghost,.k-x,.pg,.ib,.av,.cancel,.bs-notification-bell summary,.k-links a,.bs-footer__cta,.k-select-trigger,.k-select-option){transition:none!important}
+}
+
+.bs-footer{position:relative;isolation:isolate;overflow:hidden;padding:64px 0 20px;background:radial-gradient(ellipse at 88% 0,#2d8b5233,transparent 36%),linear-gradient(145deg,#102b1e,#0c2419);color:#d7e7db}
+.bs-footer:before{content:"";position:absolute;z-index:-1;top:-270px;right:-140px;width:480px;aspect-ratio:1;border:1px solid #ffffff12;border-radius:50%;box-shadow:0 0 0 36px #ffffff06,0 0 0 82px #ffffff04}
+.bs-footer .bs-footer__wrap{display:block;max-width:1180px}
+.bs-footer__main{display:grid;grid-template-columns:1.1fr .68fr 1.25fr;gap:clamp(28px,6vw,80px);align-items:start;padding:0 0 48px}
+.bs-footer nav.bs-footer__links{position:static;inset:auto;z-index:auto;display:grid;grid-template-columns:1fr;align-items:initial;justify-content:initial;gap:13px;margin:0;padding:5px 0 0;border:0;background:transparent;backdrop-filter:none;text-align:left;transition:none}
+.bs-footer__wordmark{display:inline-flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font:800 24px/1 var(--font-heading);letter-spacing:-.8px}
+.bs-footer__wordmark>span:last-child>span{color:#ffbb67}
+.bs-footer__mark{display:grid;width:43px;height:43px;place-items:center;border:1px solid #ffffff2e;border-radius:15px;background:linear-gradient(145deg,#ffffff1b,#ffffff08);color:#ffbd69;box-shadow:0 7px 18px #071d1526}
+.bs-footer__mark img{width:100%;height:100%;display:block;object-fit:cover;border-radius:inherit}
+.bs-brand-lockup{display:inline-flex;align-items:center;gap:9px}
+.bs-brand-mark{display:block;width:36px;height:36px;flex:none;object-fit:cover;border-radius:11px}
+.logo.bs-brand-lockup{text-decoration:none}
+.bs-footer__mark svg{width:27px;height:27px}
+.bs-footer__brand p,.bs-footer__partner p{max-width:34ch;margin:17px 0;color:#b9cfc0;font-size:14px;line-height:1.75}
+.bs-footer__place{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #ffffff20;border-radius:99px;background:#ffffff0a;color:#d4e5d8;font-size:12px}
+.bs-footer__place span{color:#ffbd69;font-size:16px}
+.bs-footer__links{display:grid;gap:13px;padding-top:5px}
+.bs-footer__links h2,.bs-footer__partner h2{margin:0;color:#fff;font:700 16px/1.35 var(--font-heading);letter-spacing:-.2px}
+.bs-footer__links a{display:flex;align-items:center;gap:6px;width:max-content;max-width:100%;color:#b9cfc0;font-size:14px;text-decoration:none;transition:color .2s,transform .2s}
+.bs-footer__links a:hover{transform:translateX(3px);color:#ffcb82}
+.bs-footer__links a span{color:#ffbd69}
+.bs-footer__partner{position:relative;overflow:hidden;padding:25px 26px;border:1px solid #ffffff25;border-radius:24px;background:linear-gradient(145deg,#ffffff12,#ffffff08);box-shadow:0 18px 42px #071d1524,inset 0 1px #ffffff12}
+.bs-footer__partner:after{content:"";position:absolute;top:-54px;right:-50px;width:150px;height:150px;border:1px solid #ffbd6928;border-radius:50%;box-shadow:0 0 0 20px #ffbd690a;pointer-events:none}
+.bs-footer__eyebrow{display:inline-block;margin:0 0 10px;color:#ffca84;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.bs-footer__partner h2{max-width:22ch;font-size:20px;line-height:1.35}
+.bs-footer__partner p{margin:9px 0 17px;font-size:13px}
+.bs-footer__cta{position:relative;z-index:1;display:inline-flex;min-height:44px;align-items:center;justify-content:center;gap:11px;padding:10px 15px;border:1px solid #ffd49d;border-radius:13px;background:linear-gradient(145deg,#ffd18c,#ffad55);color:#39230b;text-decoration:none;font-size:13px;font-weight:700;box-shadow:0 8px 18px #071d152b,inset 0 1px #fff9;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,filter .2s}
+.bs-footer__cta span{font-size:17px;transition:transform .2s}
+.bs-footer__cta:hover{transform:translateY(-2px);filter:saturate(1.08);box-shadow:0 12px 24px #071d1538,inset 0 1px #fff9}
+.bs-footer__cta:hover span{transform:translateX(4px)}
+.bs-footer__cta:active{transform:none;transition-duration:.08s}
+.bs-footer__bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:17px;border-top:1px solid #ffffff20;color:#9db7a5;font-size:12px}
+.bs-footer__bottom a{display:inline-flex;align-items:center;gap:7px;color:#d7e7db;text-decoration:none;transition:color .2s,transform .2s}
+.bs-footer__bottom a:hover{transform:translateY(-2px);color:#ffcb82}
+.bs-footer__bottom a span{color:#ffbd69;font-size:15px}
+@media(max-width:850px){.bs-footer{padding-top:48px}.bs-footer__main{grid-template-columns:1fr 1fr;gap:32px}.bs-footer__partner{grid-column:1/-1}}
+@media(max-width:560px){.bs-footer{padding:40px 0 16px}.bs-footer__main{grid-template-columns:1fr 1fr;gap:28px 18px;padding-bottom:32px}.bs-footer__brand{grid-column:1/-1}.bs-footer__brand p{max-width:42ch;margin:12px 0}.bs-footer__partner{grid-column:1/-1;padding:22px;border-radius:21px}.bs-footer__partner h2{font-size:18px}.bs-footer__bottom{align-items:flex-start;flex-direction:column;gap:9px}.bs-footer__bottom span{line-height:1.6}}
+@media(prefers-reduced-motion:reduce){.bs-footer__links a,.bs-footer__cta,.bs-footer__cta span,.bs-footer__bottom a{transition:none}}
+/* Keep every action control in place while pressed; color and shadow still respond. */
+:is(button,a[role="button"],.btn,.bs-button,.k-links a,.pg,.bs-footer__cta,.bs-notification-bell summary,.pd-menu a):not(:disabled):is(:hover,:active){transform:none!important}

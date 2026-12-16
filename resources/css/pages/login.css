@@ -193,3 +193,23 @@
             font-weight: 500;
             text-decoration: none
         }
+
+        :root{--bg:#f8fbf7;--card:#fff;--tx:#173725;--mu:#617669;--bd:#e0e9df;--g:#27834e;--gd:#145a37;--g-ink:#17663c;--o-ink:#8d4d0b}
+        body{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 15% 15%,#7eb78555,transparent 32%),radial-gradient(ellipse at 90% 80%,#ffbd6955,transparent 30%),linear-gradient(135deg,#103b28,#207548);padding:24px}
+        body:before,body:after{content:"";position:absolute;z-index:-1;width:min(45vw,520px);aspect-ratio:1;border:1px solid #ffffff24;border-radius:50%;box-shadow:0 0 0 38px #ffffff0b,0 0 0 88px #ffffff08;pointer-events:none}
+        body:before{top:-22%;left:-12%}body:after{right:-15%;bottom:-35%}
+        .box{position:relative;border:1px solid #ffffffbb;border-radius:28px;padding:clamp(28px,5vw,44px);max-width:440px;box-shadow:0 32px 90px #09241444;animation:login-enter .55s cubic-bezier(.2,.8,.2,1) both}
+        @keyframes login-enter{from{opacity:0;transform:translateY(16px) scale(.985)}}
+        .logo{font-size:27px;letter-spacing:-1px}.sub{line-height:1.65;margin-bottom:28px}h1{font-size:22px;letter-spacing:-.4px}
+        input[type=email],input[type=password],input[type=text]{min-height:50px;border-radius:14px;background:#f8fbf7;transition:border-color .2s,box-shadow .2s,background .2s}
+        input:focus{background:#fff;box-shadow:0 0 0 4px #27834e1c}
+        .btn-main{min-height:50px;border-radius:14px;box-shadow:0 8px 18px #145a3725;transition:transform .2s,box-shadow .2s}
+        .btn-main:hover{transform:translateY(-2px);box-shadow:0 12px 22px #145a3735}
+        .btn-google{min-height:50px;border-radius:14px}.btn-google:hover{box-shadow:0 10px 24px #17372512}
+        .back a:hover{text-decoration:underline;text-underline-offset:3px}
+        @media(max-width:480px){body{padding:16px}.box{padding:28px 22px;border-radius:24px}}
+        @media(prefers-reduced-motion:reduce){.box{animation:none}}
+        .btn-main{border:1px solid #1b7044;background:linear-gradient(145deg,#21804c,#145a37);box-shadow:0 9px 18px #145a3725,inset 0 1px #ffffff24;letter-spacing:.01em}
+        .btn-main:hover{background:linear-gradient(145deg,#299357,#17663c);box-shadow:0 13px 24px #145a3738}
+        .btn-google{border-width:1px;border-color:#dfe8dd;background:linear-gradient(180deg,#fff,#f8fbf7);box-shadow:0 4px 11px #17372508}
+        .btn-google:active,.btn-main:active{transform:none}

@@ -14,8 +14,7 @@
         rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('tabletop/assets/css/app.css') }}">
     @stack('styles')
-    <link rel="icon"
-        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232e9e5b'/><text x='32' y='42' font-family='Arial' font-size='30' font-weight='700' text-anchor='middle' fill='white'>B</text></svg>">
+    <link rel="icon" type="image/png" href="{{ asset('images/bitesavr-mark.png') }}">
 </head>
 
 <body data-app="bitesavr">
@@ -24,7 +23,7 @@
         {{-- SIDEBAR ADMIN --}}
         <aside class="sb" id="sidebar" aria-label="Navigasi admin">
             <a class="brand" href="{{ route('admin.dashboard') }}">
-                <span class="mk">B</span>
+                <span class="mk"><img src="{{ asset('images/bitesavr-mark.png') }}" alt=""></span>
                 <span>BiteSavr<small>Panel Admin</small></span>
             </a>
             <nav class="nav">

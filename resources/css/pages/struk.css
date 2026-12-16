@@ -30,3 +30,19 @@ body{background:linear-gradient(160deg,var(--gd),var(--g));min-height:100vh;disp
     .struk{box-shadow:none;border:1px solid #000;max-width:100%}
     .btn-act{display:none}
 }
+
+:root{--bg:#f8fbf7;--card:#fff;--tx:#173725;--mu:#617669;--bd:#e0e9df;--g:#27834e;--gd:#145a37;--g-ink:#17663c;--o-ink:#8d4d0b}
+body{position:relative;isolation:isolate;overflow-x:hidden;background:radial-gradient(ellipse at 12% 8%,#85bd8550,transparent 35%),radial-gradient(ellipse at 95% 95%,#ffc27655,transparent 33%),linear-gradient(135deg,#103b28,#207548)}
+.struk{border:1px solid #ffffffa8;border-radius:28px;box-shadow:0 28px 80px #09241445;animation:receipt-enter .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes receipt-enter{from{opacity:0;transform:translateY(12px) scale(.99)}}
+.struk-top{padding:27px 28px 20px;background:linear-gradient(145deg,#f5faf3,#eaf4e8)}.logo{font-size:24px;letter-spacing:-.7px}.logo b{color:#f2a14b}
+.struk-title{margin-top:8px;font-size:16px}.badge-status{padding:7px 13px;border:1px solid transparent}.status-wait{background:#fff2da;color:#85500d;border-color:#f3dbac}.status-done{background:#e8f5e9;color:#17663c;border-color:#c6e5cc}
+.struk-body{padding:24px 28px 28px}.qr-wrap{border-color:#dbe8dc;border-radius:20px;background:#f7faf5}.qr-box{padding:14px;border:1px solid #e9eee8;box-shadow:0 8px 20px #1737250c}.code-tx{letter-spacing:2px}
+.dl-row{padding:10px 0;border-bottom-color:#e7ede6}.instruksi{border-color:#cde5d0;border-radius:14px;background:#f0f8ef;color:#245d37;line-height:1.55}.btn-act .bs-button{min-height:48px;border-radius:14px;box-shadow:0 8px 18px #145a371b;transition:transform .2s,box-shadow .2s}.btn-act .bs-button:hover{transform:translateY(-2px);box-shadow:0 12px 22px #145a3728}
+@media(max-width:480px){body{padding:14px}.struk{border-radius:23px}.struk-top{padding:22px 20px 16px}.struk-body{padding:20px}}
+@media(prefers-reduced-motion:reduce){.struk{animation:none}.btn-act .bs-button{transition:none}.btn-act .bs-button:hover{transform:none}}
+@media print{body{background:#fff}.struk{border-radius:0;animation:none}}
+.btn-act .bs-button{border:1px solid #1d7044;border-radius:15px;background:linear-gradient(145deg,#21804c,#145a37);box-shadow:0 9px 18px #145a3727,inset 0 1px #ffffff24;font-weight:700}
+.btn-act .bs-button--secondary{border-color:#d5e4d5;background:linear-gradient(180deg,#fff,#f1f7ef);color:#1c623b;box-shadow:0 5px 13px #1737250d}
+.btn-act .bs-button:hover{box-shadow:0 13px 23px #145a3735}
+.btn-act .bs-button--secondary:hover{border-color:#a8c9ad;background:#edf6ec;box-shadow:0 9px 17px #145a3716}

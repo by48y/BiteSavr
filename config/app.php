@@ -15,6 +15,7 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
     'demo_password' => env('DEMO_PASSWORD'),
+    'demo_product_ttl_hours' => (int) env('DEMO_PRODUCT_TTL_HOURS', 0),
 
     /*
     |--------------------------------------------------------------------------

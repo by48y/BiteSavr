@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BiteSavr: Selamatkan Makanan, Hemat Uangmu</title>
+<link rel="icon" type="image/png" href="{{ asset('images/bitesavr-mark.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
@@ -14,7 +15,7 @@
 <a class="bs-skip-link" href="#main">Lewati ke konten utama</a>
 <div id="bar"></div>
 <nav id="nav" aria-label="Navigasi utama">
-    <span class="logo">Bite<b>Savr</b></span>
+    <a class="logo bs-brand-lockup" href="{{ url('/') }}" aria-label="BiteSavr, beranda"><img class="bs-brand-mark" src="{{ asset('images/bitesavr-mark.png') }}" alt=""><span>Bite<b>Savr</b></span></a>
     <div class="nav-right">
         @auth
             <a class="btn ghost" href="{{ route('katalog') }}" style="font-size:13px;padding:9px 18px">Katalog</a>
@@ -49,13 +50,16 @@
 <x-page-feedback />
 <header class="hA"><div class="wrap">
 <div>
+    <span class="hero-kicker"><span aria-hidden="true">✦</span> Marketplace surplus lokal Pekanbaru</span>
     <h1>Makanan enak, harga hemat, zero waste.</h1>
     <div class="big"><span class="cnt" data-to="70">0</span>%</div>
     <p>Diskon hingga 70% dari hotel dan restoran Pekanbaru. Bayar di aplikasi, ambil langsung di kasir.</p>
-    <x-button href="{{ route('katalog') }}" variant="accent">Lihat deal hari ini</x-button>
+    <div class="hero-actions"><x-button href="{{ route('katalog') }}" variant="accent">Lihat deal hari ini <span aria-hidden="true">→</span></x-button>
     @guest
-    <x-button href="{{ route('auth.google') }}" variant="light" style="margin-left:8px">Daftar dengan Google</x-button>
+    <x-button href="{{ route('auth.google') }}" variant="light">Daftar dengan Google</x-button>
     @endguest
+    </div>
+    <div class="hero-proof"><span><b>♻</b> Kurangi food waste</span><span><b>⌖</b> Mitra lokal terdekat</span></div>
 </div>
 <div class="float" aria-hidden="true"><span>🍱</span><span>🥐</span><span>🍛</span><span>🍰</span></div>
 </div></header>
@@ -120,13 +124,7 @@
 </div></section>
 </main>
 
-<footer><div class="wrap">
-<div><span class="logo">Bite<b style="color:var(--o)">Savr</b></span><p>Marketplace makanan surplus Pekanbaru.</p></div>
-<div>
-    <p>Untuk mitra hotel dan restoran</p>
-    <p><a href="{{ route('login') }}" style="color:var(--o)">Login Mitra / Admin</a> · Syarat &amp; Ketentuan</p>
-</div>
-</div></footer>
+<x-public-footer />
 
 
 </body>

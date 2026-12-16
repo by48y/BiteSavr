@@ -433,6 +433,40 @@ class MultiRoleSystemTest extends TestCase
             ->assertSeeInOrder(['Produk Terdekat', 'Nasi Rendang Komplit']);
     }
 
+    public function test_catalog_ajax_returns_filtered_products_without_html_page(): void
+    {
+        $this->mitra->products()->create([
+            'nama_produk' => 'AJAX Surplus Nasi',
+            'kategori' => 'nasi',
+            'stok' => 2,
+            'harga_asli' => 12000,
+            'harga_diskon' => 6000,
+            'titik_penjemputan' => 'Kasir',
+            'batas_waktu_konsumsi' => Carbon::now()->addHour(),
+            'status' => 'tersedia',
+        ]);
+        $this->mitra->products()->create([
+            'nama_produk' => 'AJAX Surplus Roti',
+            'kategori' => 'roti_kue',
+            'stok' => 1,
+            'harga_asli' => 10000,
+            'harga_diskon' => 4000,
+            'titik_penjemputan' => 'Kasir',
+            'batas_waktu_konsumsi' => Carbon::now()->addHour(),
+            'status' => 'tersedia',
+        ]);
+
+        $this->withHeaders([
+            'Accept' => 'application/json',
+            'X-Requested-With' => 'XMLHttpRequest',
+        ])->get(route('katalog', ['kat' => 'roti_kue']))
+            ->assertOk()
+            ->assertJsonPath('pagination.total', 1)
+            ->assertJsonPath('pagination.currentPage', 1)
+            ->assertJsonPath('filters.k', 'roti_kue')
+            ->assertJsonPath('products.0.nama', 'AJAX Surplus Roti');
+    }
+
     public function test_new_order_invalidates_cached_dashboard_statistics(): void
     {
         Cache::put('dashboard.home.stats', ['stale' => true], 60);

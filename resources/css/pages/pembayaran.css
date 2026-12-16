@@ -14,3 +14,19 @@ h1{font:700 24px Poppins,sans-serif}
 .method input{width:18px;height:18px;accent-color:var(--g)}
 .btn{width:100%;margin-top:16px;padding:12px;border:0;border-radius:999px;background:var(--gd);color:#fff;font:700 14px Poppins,sans-serif;cursor:pointer}
 .cancel{display:block;width:100%;margin:14px auto 0;padding:8px;border:0;background:transparent;color:var(--g-ink);font:600 13px Inter,sans-serif;cursor:pointer}
+
+:root{--bg:#f8fbf7;--card:#fff;--tx:#173725;--mu:#617669;--bd:#e0e9df;--g:#27834e;--gd:#145a37;--g-ink:#17663c;--o-ink:#8d4d0b}
+body{min-height:100vh;background:radial-gradient(ellipse at 100% 0,#e8f3e7 0,transparent 35%),var(--bg)}
+.wrap{width:min(680px,100%);margin:0 auto;padding:52px 22px}.logo{font-size:24px;letter-spacing:-.8px}.logo b{color:#f2a14b}
+.card{border-color:#e3ebe1;border-radius:26px;padding:clamp(23px,5vw,36px);box-shadow:0 20px 54px #17372510;animation:checkout-enter .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes checkout-enter{from{opacity:0;transform:translateY(12px)}}
+h1{font-size:clamp(23px,4vw,30px);letter-spacing:-.7px;margin-bottom:5px}.muted{line-height:1.65}
+.notice{border-color:#f3d7a3;border-radius:14px;background:#fff7e9;color:#80500e;line-height:1.55}
+.method{padding:17px 14px;border:1px solid #e5ebe3;border-radius:15px;margin:10px 0;background:#fff;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}.method:has(input:checked){border-color:#70ad7e;background:#f3faf3;box-shadow:0 0 0 3px #27834e12}.method input{width:20px;height:20px;flex:none}.method:hover{border-color:#a8c9ad}
+.btn{min-height:52px;margin-top:20px;box-shadow:0 9px 18px #145a3720;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 13px 24px #145a3730}.cancel{min-height:44px}
+@media(max-width:520px){.wrap{padding:28px 15px}.card{border-radius:22px}}
+@media(prefers-reduced-motion:reduce){.card{animation:none}.btn{transition:none}.btn:hover{transform:none}}
+.btn{border:1px solid #1d7044;background:linear-gradient(145deg,#21804c,#145a37);box-shadow:0 10px 20px #145a3728,inset 0 1px #ffffff24;font-size:15px;letter-spacing:.01em}
+.btn:hover{background:linear-gradient(145deg,#299357,#17663c);box-shadow:0 14px 25px #145a3738}
+.btn:active{transform:none}
+.cancel{border-radius:12px;transition:background .2s,color .2s,transform .15s}.cancel:hover{background:#edf5ec;color:#145a37}.cancel:active{transform:none}

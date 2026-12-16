@@ -61,6 +61,17 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        // Akun konsumen khusus untuk mencoba deployment demo publik.
+        User::updateOrCreate(
+            ['email' => 'demo@bitesavr.id'],
+            [
+                'nama'     => 'Pengunjung Demo',
+                'email'    => 'demo@bitesavr.id',
+                'password' => Hash::make('BiteSavr-Pengunjung-2026!'),
+                'role'     => 'konsumen',
+            ]
+        );
+
         // Data mitra dan produk
         $mitrasData = [
             [
@@ -86,7 +97,7 @@ class DatabaseSeeder extends Seeder
                         'harga_diskon'         => 15000,
                         'titik_penjemputan'    => 'Meja kasir lantai 1',
                         'deskripsi'            => 'Paket nasi lengkap dengan rendang sapi empuk, daun singkong, sambal ijo, dan gulai nangka.',
-                        'batas_waktu_konsumsi' => Carbon::now()->addHours(3),
+                        'batas_waktu_konsumsi' => $this->productExpiry(3),
                         'status'               => 'tersedia',
                     ],
                     [
@@ -97,7 +108,7 @@ class DatabaseSeeder extends Seeder
                         'harga_diskon'         => 14000,
                         'titik_penjemputan'    => 'Meja kasir lantai 1',
                         'deskripsi'            => 'Ayam gulai bumbu rempah melimpah dengan kuah santan gurih khas Padang.',
-                        'batas_waktu_konsumsi' => Carbon::now()->addHours(4),
+                        'batas_waktu_konsumsi' => $this->productExpiry(4),
                         'status'               => 'tersedia',
                     ],
                     [
@@ -108,7 +119,7 @@ class DatabaseSeeder extends Seeder
                         'harga_diskon'         => 20000,
                         'titik_penjemputan'    => 'Meja kasir lantai 1',
                         'deskripsi'            => 'Aneka lauk pauk pilihan segar hari ini untuk santap siang atau malam.',
-                        'batas_waktu_konsumsi' => Carbon::now()->addHours(2),
+                        'batas_waktu_konsumsi' => $this->productExpiry(2),
                         'status'               => 'tersedia',
                     ],
                 ],
@@ -136,7 +147,7 @@ class DatabaseSeeder extends Seeder
                         'harga_diskon'         => 24000,
                         'titik_penjemputan'    => 'Lobi hotel, counter bakery',
                         'deskripsi'            => 'Mix croissant butter, pain au chocolat, dan fruit Danish renyah lezat.',
-                        'batas_waktu_konsumsi' => Carbon::now()->addHours(3)->addMinutes(30),
+                        'batas_waktu_konsumsi' => $this->productExpiry(3, 30),
                         'status'               => 'tersedia',
                     ],
                     [
@@ -147,7 +158,7 @@ class DatabaseSeeder extends Seeder
                         'harga_diskon'         => 12000,
                         'titik_penjemputan'    => 'Lobi hotel, counter bakery',
                         'deskripsi'            => 'Whole wheat sourdough kaya serat tanpa bahan pengawet.',
-                        'batas_waktu_konsumsi' => Carbon::now()->addHours(5),
+                        'batas_waktu_konsumsi' => $this->productExpiry(5),
                         'status'               => 'tersedia',
                     ],
                     [
@@ -158,7 +169,7 @@ class DatabaseSeeder extends Seeder
                         'harga_diskon'         => 28000,
                         'titik_penjemputan'    => 'Lobi hotel, counter bakery',
                         'deskripsi'            => '3 potong cake premium: Black Forest, Red Velvet, dan Tiramisu.',
-                        'batas_waktu_konsumsi' => Carbon::now()->addHours(2),
+                        'batas_waktu_konsumsi' => $this->productExpiry(2),
                         'status'               => 'tersedia',
                     ],
                 ],
@@ -186,7 +197,7 @@ class DatabaseSeeder extends Seeder
                         'harga_diskon'         => 32000,
                         'titik_penjemputan'    => 'Kasir depan resto',
                         'deskripsi'            => 'Udang windu segar dengan baluran saus padang pedas manis kaya rempah.',
-                        'batas_waktu_konsumsi' => Carbon::now()->addHours(2)->addMinutes(15),
+                        'batas_waktu_konsumsi' => $this->productExpiry(2, 15),
                         'status'               => 'tersedia',
                     ],
                     [
@@ -197,7 +208,7 @@ class DatabaseSeeder extends Seeder
                         'harga_diskon'         => 30000,
                         'titik_penjemputan'    => 'Kasir depan resto',
                         'deskripsi'            => 'Ikan bawal bakar wangi aroma arang dengan bumbu olesan kecap pedas.',
-                        'batas_waktu_konsumsi' => Carbon::now()->addHours(4),
+                        'batas_waktu_konsumsi' => $this->productExpiry(4),
                         'status'               => 'tersedia',
                     ],
                     [
@@ -208,7 +219,7 @@ class DatabaseSeeder extends Seeder
                         'harga_diskon'         => 26000,
                         'titik_penjemputan'    => 'Kasir depan resto',
                         'deskripsi'            => 'Ring cumi garing gurih disajikan dengan saus tartar atau saus sambal.',
-                        'batas_waktu_konsumsi' => Carbon::now()->addHours(3),
+                        'batas_waktu_konsumsi' => $this->productExpiry(3),
                         'status'               => 'tersedia',
                     ],
                 ],
@@ -236,7 +247,7 @@ class DatabaseSeeder extends Seeder
                         'harga_diskon'         => 15000,
                         'titik_penjemputan'    => 'Bar barista utama',
                         'deskripsi'            => 'Paket combo roti bakar keju cokelat dan 1 cup iced caffe latte.',
-                        'batas_waktu_konsumsi' => Carbon::now()->addHours(4),
+                        'batas_waktu_konsumsi' => $this->productExpiry(4),
                         'status'               => 'tersedia',
                     ],
                     [
@@ -247,7 +258,7 @@ class DatabaseSeeder extends Seeder
                         'harga_diskon'         => 16000,
                         'titik_penjemputan'    => 'Bar barista utama',
                         'deskripsi'            => 'Signature kopi susu gula aren asli siap santap.',
-                        'batas_waktu_konsumsi' => Carbon::now()->addHours(5),
+                        'batas_waktu_konsumsi' => $this->productExpiry(5),
                         'status'               => 'tersedia',
                     ],
                     [
@@ -258,7 +269,7 @@ class DatabaseSeeder extends Seeder
                         'harga_diskon'         => 13000,
                         'titik_penjemputan'    => 'Bar barista utama',
                         'deskripsi'            => 'Potongan melon, semangka, apel, nata de coco dengan dressing creamy.',
-                        'batas_waktu_konsumsi' => Carbon::now()->addHours(3),
+                        'batas_waktu_konsumsi' => $this->productExpiry(3),
                         'status'               => 'tersedia',
                     ],
                 ],
@@ -286,7 +297,7 @@ class DatabaseSeeder extends Seeder
                         'harga_diskon'         => 11000,
                         'titik_penjemputan'    => 'Kasir warung depan',
                         'deskripsi'            => 'Mie goreng kuning gurih dengan suwiran ayam kampung, telur, dan acar.',
-                        'batas_waktu_konsumsi' => Carbon::now()->addHours(3),
+                        'batas_waktu_konsumsi' => $this->productExpiry(3),
                         'status'               => 'tersedia',
                     ],
                     [
@@ -297,7 +308,7 @@ class DatabaseSeeder extends Seeder
                         'harga_diskon'         => 14000,
                         'titik_penjemputan'    => 'Kasir warung depan',
                         'deskripsi'            => 'Ayam penyet goreng rempah, tahu tempe, lalapan dan sambal korek pedas.',
-                        'batas_waktu_konsumsi' => Carbon::now()->addHours(2),
+                        'batas_waktu_konsumsi' => $this->productExpiry(2),
                         'status'               => 'tersedia',
                     ],
                 ],
@@ -390,5 +401,12 @@ class DatabaseSeeder extends Seeder
                 }
             }
         }
+    }
+
+    private function productExpiry(int $hours, int $minutes = 0): Carbon
+    {
+        $ttlHours = max($hours, (int) config('app.demo_product_ttl_hours', 0));
+
+        return Carbon::now()->addHours($ttlHours)->addMinutes($minutes);
     }
 }

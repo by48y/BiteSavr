@@ -208,6 +208,14 @@ h3 {
     flex: none
 }
 
+.brand .mk img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit
+}
+
 .brand small {
     display: block;
     font-family: var(--f-body);
@@ -1568,3 +1576,30 @@ details p {
     color: var(--muted);
     white-space: nowrap
 }
+
+/* Tactile dashboard controls */
+.app .btn,.app .ib,.app .av,.app .chip,.app .tabs button,.app .pager .pg a,.app .pd-menu a,.app .pd-menu button,.app .bs-notification-bell summary{
+    transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s cubic-bezier(.2,.8,.2,1),background-color .2s,border-color .2s,color .2s,filter .2s;
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+}
+.app .btn{min-height:42px;padding:9px 16px;border-radius:13px;border-color:var(--line);background:linear-gradient(180deg,var(--surface),var(--bg));box-shadow:0 3px 8px #102c200c;font-weight:700}
+.app .btn:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:var(--surface);box-shadow:0 8px 16px #102c2014}
+.app .btn.pri{border-color:var(--cta);background:linear-gradient(145deg,#ffc16d,var(--cta));color:var(--on-cta);box-shadow:0 7px 16px #a75c1c24,inset 0 1px #ffffff75}
+.app .btn.pri:hover{filter:saturate(1.08) brightness(1.025);box-shadow:0 11px 21px #a75c1c32,inset 0 1px #ffffff85}
+.app .btn.ghost{border-color:transparent;background:transparent;box-shadow:none}
+.app .btn.ghost:hover{transform:translateY(-1px);border-color:var(--line);background:var(--surface-2);box-shadow:none}
+.app .ib{width:42px;height:42px;border-radius:13px;background:linear-gradient(180deg,var(--surface),var(--bg));box-shadow:0 3px 8px #102c200c}
+.app .ib:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 42%,var(--line));background:var(--surface);box-shadow:0 8px 16px #102c2014;color:var(--accent)}
+.app .bs-notification-bell summary{border-radius:13px;background:linear-gradient(180deg,var(--surface),var(--bg));box-shadow:0 3px 8px #102c200c}
+.app .bs-notification-bell summary:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 42%,var(--line));box-shadow:0 8px 16px #102c2014;color:var(--accent)}
+.app .av{box-shadow:0 4px 10px #102c2015;transition:transform .2s,box-shadow .2s}
+.app .av:hover,.app .pd.open>.av{transform:translateY(-1px);box-shadow:0 0 0 4px var(--accent-soft),0 7px 15px #102c2018}
+.app .tabs button{border-radius:10px 10px 0 0}
+.app .tabs button:hover{background:var(--surface-2);color:var(--accent)}
+.app .pager .pg a{min-width:36px;height:36px;border-radius:11px;background:var(--surface);box-shadow:0 2px 6px #102c2009}
+.app .pager .pg a:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 7px 13px #102c2013}
+.app .pd-menu a:hover,.app .pd-menu button:hover{transform:translateX(2px)}
+.app :is(.btn,.ib,.av,.chip,.tabs button,.pager .pg a,.pd-menu a,.pd-menu button,.bs-notification-bell summary):active{transform:none;filter:brightness(.97);transition-duration:.08s}
+.app :is(.btn,.ib,.av,.chip,.tabs button,.pager .pg a,.pd-menu a,.pd-menu button,.bs-notification-bell summary):disabled{transform:none;box-shadow:none;filter:none;cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){.app :is(.btn,.ib,.av,.chip,.tabs button,.pager .pg a,.pd-menu a,.pd-menu button,.bs-notification-bell summary){transition:none!important}}
